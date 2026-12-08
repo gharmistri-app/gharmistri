@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>GharMistri</title>
 <style>
   :root { --bg:#0b1220; --card:#121a2b; --card2:#19233a; --fg:#f3f6fb; --muted:#9aa7bf; --accent:#ff7a2f; --ok:#4ade80; --warn:#fbbf24; }
@@ -68,7 +71,8 @@
     approved: ["काम मंज़ूर", ""], done: ["काम पूरा", "ok"], cancelled: ["रद्द", ""]
   };
 
-  var S = { role: "customer", me: null, bookings: [], loaded: false, error: "", draft: null, busy: false };
+  var S = { role: "customer", me: null, bookings: [], loaded: false, error: "", draft: null, busy: false, view: "", workers: [], workersOk: false, joined: false };
+  var SKILLS = [["plumbing","प्लंबर"],["tile","टाइल फिटिंग"],["paint","पेंटर"],["brick","ईंट की चिनाई"],["carpenter","बढ़ई"],["pop","पीओपी वर्क"]];
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function inr(n) { return "₹" + Number(n || 0).toLocaleString("en-IN"); }
@@ -98,6 +102,10 @@
       S.bookings = await api("?select=*&order=created_at.desc&limit=100", { headers: H });
       S.loaded = true; S.error = "";
     } catch (e) { S.error = "डेटा नहीं आ पाया: " + e.message; }
+    try {
+      var wr = await fetch(API.replace(/bookings$/, "workers") + "?select=phone,status&limit=500", { headers: H });
+      if (wr.ok) { S.workers = await wr.json(); S.workersOk = true; } else { S.workersOk = false; }
+    } catch (e) { S.workersOk = false; }
     maybeRender();
   }
   async function patch(id, fields, onlyIfStatus) {
@@ -117,6 +125,7 @@
     st.innerHTML = S.error ? '<div class="err" role="alert">' + esc(S.error) + "</div>" : (!S.loaded && S.me ? '<div class="note">लोड हो रहा है…</div>' : "");
     var app = document.getElementById("app");
     if (!API) { app.innerHTML = setupView(); return; }
+    if (S.view === "join") { app.innerHTML = joinView(); return; }
     if (!S.me) { app.innerHTML = loginView(); return; }
     app.innerHTML = '<div class="tabs" role="group" aria-label="भूमिका">' +
       '<button data-a="role" data-v="customer" aria-pressed="' + (S.role === "customer") + '">ग्राहक</button>' +
@@ -135,7 +144,20 @@
     return '<div class="card"><h2>शुरू करें</h2><p class="muted">टेस्ट के लिए सिर्फ़ नाम और फ़ोन नंबर काफ़ी है। असली पता या ID यहाँ न डालें।</p>' +
       '<label>आपका नाम<input id="l-name" autocomplete="off"></label>' +
       '<label>फ़ोन नंबर (10 अंक)<input id="l-phone" inputmode="numeric" maxlength="10"></label>' +
-      '<button class="btn" data-a="login">आगे बढ़ें</button><div id="l-err" class="muted"></div></div>';
+      '<button class="btn" data-a="login">आगे बढ़ें</button><div id="l-err" class="muted"></div>' +
+      '<p class="muted">कारीगर हैं और काम चाहिए?</p><button class="btn ghost" data-a="join">कारीगर बनने के लिए जुड़ें</button></div>';
+  }
+  function joinView() {
+    if (S.joined) return '<div class="card"><h2>धन्यवाद!</h2><p>आपका आवेदन मिल गया। हम आपसे फ़ोन पर बात करेंगे और आईडी देखने के बाद आपको काम मिलना शुरू होगा।</p><button class="btn ghost" data-a="joinback">वापस जाएं</button></div>';
+    var sk = SKILLS.map(function (x) { return '<option value="' + x[0] + '">' + esc(x[1]) + "</option>"; }).join("");
+    return '<div class="card"><h2>कारीगर के रूप में जुड़ें</h2><p class="muted">आधार या वोटर आईडी का नंबर यहाँ न लिखें। मिलने पर हम आईडी ख़ुद देखेंगे।</p>' +
+      '<label>आपका नाम<input id="j-name" autocomplete="off" value="' + esc(S.me ? S.me.name : "") + '"></label>' +
+      '<label>फ़ोन नंबर (10 अंक)<input id="j-phone" inputmode="numeric" maxlength="10" value="' + esc(S.me ? S.me.phone : "") + '"></label>' +
+      '<label>मुख्य काम<select id="j-skill">' + sk + "</select></label>" +
+      '<label>कितने साल का अनुभव?<input id="j-years" type="number" inputmode="numeric" min="0" max="60"></label>' +
+      '<label>किस इलाके में काम करते हैं?<input id="j-area" placeholder="जैसे: सेक्टर 22 चंडीगढ़, मोहाली फेज़ 7" autocomplete="off"></label>' +
+      '<button class="btn" data-a="joinsend"' + (S.busy ? " disabled" : "") + '>आवेदन भेजें</button><div id="j-err" class="muted"></div>' +
+      '<button class="btn ghost" data-a="joinback">वापस जाएं</button></div>';
   }
 
   function customerView() {
@@ -170,7 +192,15 @@
     return '<div class="card">' + head(b) + x + "</div>";
   }
 
+  function myWorkerStatus() {
+    if (!S.workersOk) return "verified";
+    var w = S.workers.filter(function (x) { return x.phone === S.me.phone; })[0];
+    return w ? w.status : "none";
+  }
   function workerView() {
+    var ws = myWorkerStatus();
+    if (ws === "none") return '<div class="card"><h2>पहले जुड़ें</h2><p class="muted">काम लेने के लिए कारीगर के रूप में आवेदन करना होगा।</p><button class="btn" data-a="join">आवेदन फ़ॉर्म भरें</button></div>';
+    if (ws !== "verified") return '<div class="card"><h2>आवेदन जाँच में है</h2><p class="muted">हम आपसे फ़ोन पर बात करके आईडी देखेंगे। उसके बाद आपको काम दिखने लगेगा।</p></div>';
     var open = S.bookings.filter(function (b) { return b.status === "requested"; });
     var mine = S.bookings.filter(function (b) { return b.worker_phone === S.me.phone && b.status !== "cancelled"; });
     var o = open.length ? open.map(function (b) {
@@ -198,6 +228,23 @@
       var c = { url: u, key: k };
       try { localStorage.setItem("gm_cfg", JSON.stringify(c)); } catch (x) {}
       applyCfg(c); render(); if (S.me) refresh(); return false;
+    },
+    join: function () { S.view = "join"; S.joined = false; },
+    joinback: function () { S.view = ""; S.joined = false; },
+    joinsend: async function () {
+      var n = document.getElementById("j-name").value.trim(), p = document.getElementById("j-phone").value.trim(),
+        k = document.getElementById("j-skill").value, y = Number(document.getElementById("j-years").value) || 0,
+        a = document.getElementById("j-area").value.trim(), e = document.getElementById("j-err");
+      if (!n || !/^\d{10}$/.test(p) || !a) { e.textContent = "नाम, 10 अंक का फ़ोन नंबर और इलाका लिखें।"; return false; }
+      S.busy = true; render();
+      try {
+        var r = await fetch(API.replace(/bookings$/, "workers"), { method: "POST", headers: Object.assign({ Prefer: "return=minimal" }, H),
+          body: JSON.stringify({ name: n, phone: p, skill: k, years: y, area: a, status: "pending" }) });
+        if (r.status === 409) { S.busy = false; render(); document.getElementById("j-err").textContent = "यह नंबर पहले से जुड़ा है। हम आपसे बात करेंगे।"; return false; }
+        if (!r.ok) { var t = ""; try { t = await r.text(); } catch (x) {} throw new Error(r.status + " " + t.slice(0, 100)); }
+        S.joined = true; if (!S.me) { S.me = { name: n, phone: p }; saveMe(S.me); }
+      } catch (x) { S.busy = false; render(); document.getElementById("j-err").textContent = "आवेदन नहीं गया: " + x.message; return false; }
+      S.busy = false; refresh(); return false;
     },
     reset: function () { try { localStorage.removeItem("gm_cfg"); } catch (e) {} API = ""; H = {}; },
     role: function (el) { S.role = el.dataset.v; },
@@ -263,6 +310,7 @@
     else if (t.id === "f-quality") { d.quality = Number(t.value); render(); }
   });
 
+  if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }
   var cfg = loadCfg();
   if (!(cfg && cfg.url && cfg.key)) cfg = { url: "https://efwitznhqyewektgztmd.supabase.co", key: "sb_publishable_k2JOXfekikEF8HTjFdoiTQ_4EA002Rn" };
   if (cfg && cfg.url && cfg.key) applyCfg(cfg);
