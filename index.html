@@ -120,6 +120,29 @@
   #drawer .item.danger { color:#b91c1c; }
   #drawer .sp { flex:1; }
   :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+
+  .radar { display:flex; gap:14px; align-items:center; background:#0f1b33; color:#fff; border-radius:22px; padding:16px; }
+  .rd { position:relative; width:86px; height:86px; flex:none; border-radius:50%; border:2px solid rgba(255,255,255,.25); background:radial-gradient(circle,rgba(255,122,47,.25) 0 28%,transparent 29%), repeating-radial-gradient(circle,transparent 0 20px,rgba(255,255,255,.12) 21px 22px); overflow:hidden; }
+  .rd::after { content:""; position:absolute; inset:0; background:conic-gradient(from 0deg,rgba(255,122,47,.7),transparent 25%); animation:sweep 3s linear infinite; }
+  .rd i { position:absolute; width:8px; height:8px; border-radius:50%; background:#34d399; box-shadow:0 0 8px #34d399; z-index:2; }
+  @keyframes sweep { to { transform:rotate(360deg); } }
+  .radar select { background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.25); border-radius:10px; padding:6px 8px; font-size:.9rem; }
+  .radar select option { color:#121a2b; }
+  .radar b { font-size:1.5rem; color:#34d399; }
+  .seg { display:grid; grid-template-columns:repeat(auto-fit,minmax(78px,1fr)); gap:6px; background:var(--card2); padding:4px; border-radius:14px; }
+  .seg button { border:0; background:transparent; padding:9px 4px; border-radius:11px; font-weight:700; font-size:.85rem; color:var(--muted); }
+  .seg button[aria-pressed="true"] { background:#fff; color:var(--ac2); box-shadow:0 2px 8px rgba(0,0,0,.1); }
+  .seg small { display:block; font-weight:500; font-size:.7rem; }
+  .pillrow { display:flex; flex-wrap:wrap; gap:6px; }
+  .pillrow button { border:1px solid var(--line); background:#fff; border-radius:999px; padding:7px 12px; font-size:.85rem; font-weight:600; color:var(--fg); }
+  .pillrow button[aria-pressed="true"] { background:#121a2b; color:#ffb27f; border-color:#121a2b; }
+  .step2 { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .step2 .ctl { display:flex; align-items:center; gap:12px; }
+  .step2 .ctl button { width:38px; height:38px; border-radius:12px; border:1px solid var(--line); background:#fff; font-size:1.3rem; font-weight:800; }
+  .duty { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .duty button { border:0; border-radius:999px; padding:10px 16px; font-weight:800; background:#e1e6ef; color:var(--muted); }
+  .duty button.on { background:#22c55e; color:#052e16; }
+  input[type=range] { width:100%; accent-color:#ff7a2f; }
 </style>
 </head>
 <body>
@@ -178,16 +201,27 @@
     approved: ["काम मंज़ूर", ""], done: ["काम पूरा", "ok"], cancelled: ["रद्द", ""]
   };
 
-  var S = { role: "customer", me: null, bookings: [], loaded: false, error: "", draft: null, busy: false, view: "", workers: [], workersOk: false, joined: false, toast: "", wrow: null, wipe: false, drawer: false };
+  var S = { role: "customer", me: null, bookings: [], loaded: false, error: "", draft: null, busy: false, view: "", workers: [], workersOk: false, joined: false, toast: "", wrow: null, wipe: false, drawer: false, off: (function () { try { return !!localStorage.getItem("gm_off"); } catch (e) { return false; } })(), q: "" };
   var SUPPORT_PHONE = ""; /* यहाँ सपोर्ट का 10 अंक का नंबर लिखें, जैसे "9876543210" */
-  var APP_VERSION = "0.5 टेस्ट";
+  var APP_VERSION = "0.6 टेस्ट";
   var SKILLS = [["plumbing","प्लंबर"],["tile","टाइल फिटिंग"],["paint","पेंटर"],["brick","ईंट की चिनाई"],["carpenter","बढ़ई"],["pop","पीओपी वर्क"],["glass","काँच फिटिंग"],["electrician","इलेक्ट्रीशियन"],["labour","मज़दूर"]];
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function inr(n) { return "₹" + Number(n || 0).toLocaleString("en-IN"); }
   function r10(n) { return Math.round(n / 10) * 10; }
   function svc(id) { return SERVICES.filter(function (s) { return s.id === id; })[0] || SERVICES[0]; }
+  var AREAS = ["सेक्टर 17, चंडीगढ़","सेक्टर 22, चंडीगढ़","सेक्टर 35, चंडीगढ़","फेज़ 3B2, मोहाली","सेक्टर 70, मोहाली","सेक्टर 5, पंचकूला","सेक्टर 11, पंचकूला","ज़ीरकपुर"];
+  var ISSUES = { plumbing: ["नल लीक","पाइप जाम","फ्लश टंकी","बाथरूम फिटिंग"], electrician: ["स्विच/सॉकेट","पंखा लगाना","वायरिंग","MCB ट्रिप"], carpenter: ["दरवाज़ा ठीक","अलमारी","ताला","फर्नीचर रिपेयर"], paint: ["दीवार टच-अप","सीलन","पूरा कमरा"], tile: ["टाइल टूटी","नई फर्श","ग्राउट"], glass: ["खिड़की का काँच","शीशा","पार्टिशन"], pop: ["फॉल्स सीलिंग","कॉर्निस","मरम्मत"], brick: ["दीवार","बाउंड्री","मरम्मत"], labour: ["सामान शिफ्ट","मलबा हटाना","सफ़ाई","खुदाई"] };
+  var DAYRATE = { labour: 600, electrician: 900, brick: 900, carpenter: 800, plumbing: 800, tile: 900, paint: 800, pop: 900, glass: 800 };
+  var DAYS = ["आज","कल","परसों"];
+  function area(d) { return d.area || AREAS[0]; }
   function est(d) {
+    var sv = svc(d.service);
+    if (d.mode === "day") return inr((d.workers || 1) * (d.days || 1) * (DAYRATE[sv.id] || 800));
+    if (d.mode === "theka") { var u = (sv.unit && /फ़ुट|फुट/.test(sv.unit)) ? sv.rate : 60, t = r10((d.sqft || 500) * u * (d.mat ? 1.8 : 1)); return inr(r10(t * 0.9)) + " – " + inr(r10(t * 1.1)); }
+    return est0(d) + (d.mode === "inst" ? " + ₹99 विज़िट फ़ीस" : "");
+  }
+  function est0(d) {
     var s = svc(d.service), m = QUALITY[d.quality].m;
     var base = r10(s.fixed ? s.rate * m : s.rate * d.qty * m);
     return s.fixed ? inr(base) + " से शुरू" : inr(r10(base * 0.9)) + " – " + inr(r10(base * 1.1));
@@ -197,7 +231,13 @@
   function loadMe() { try { var v = localStorage.getItem("gm_me"); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
   function saveMe(m) { try { localStorage.setItem("gm_me", JSON.stringify(m)); } catch (e) {} }
 
-  function newDraft() { return { service: "tile", qty: 50, quality: 0, detail: "", address: "" }; }
+  function modeTag(d) {
+    if (d.mode === "inst") return "[⚡ 30 मिनट] ";
+    if (d.mode === "day") return "[दिहाड़ी: " + d.workers + " कारीगर × " + d.days + " दिन, " + (d.start || "कल") + " 9 बजे] ";
+    if (d.mode === "theka") return "[ठेका: " + d.sqft + " sq ft, " + (d.mat ? "मटीरियल के साथ" : "सिर्फ़ मज़दूरी") + "] ";
+    return "";
+  }
+  function newDraft() { return { service: "tile", qty: 50, quality: 0, detail: "", address: "", mode: "std", workers: 2, days: 1, start: "कल", sqft: 500, mat: true, area: AREAS[0] }; }
 
   /* ---- डेटाबेस से बात ---- */
   async function api(path, opts) {
@@ -342,12 +382,23 @@
     var d = S.draft || (S.draft = newDraft()), s = svc(d.service);
     var opts = SERVICES.map(function (x) { return '<option value="' + x.id + '"' + (x.id === d.service ? " selected" : "") + ">" + esc(x.en + " · " + x.hi) + "</option>"; }).join("");
     var q = QUALITY.map(function (x, i) { return '<option value="' + i + '"' + (i === d.quality ? " selected" : "") + ">" + esc(x.hi) + "</option>"; }).join("");
-    var form = '<div class="card"><h2>नई बुकिंग</h2>' +
-      '<div><div class="muted" style="margin-bottom:6px;font-weight:700">कौन सा काम करवाना है?</div><div class="tiles">' + SERVICES.map(function (x) {
-        return '<button class="tile" data-a="svc" data-v="' + x.id + '" aria-pressed="' + (x.id === d.service) + '">' + (PHOTOS[x.id] ? '<img class="ph" alt="" src="' + PHOTOS[x.id] + '">' : '<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICONS[x.id] + '"/></svg></span>') + '<span class="nm">' + nm(x) + "</span><small>" + esc(rateText(x)) + "</small></button>";
+    d.mode = d.mode || "std";
+    var nW = S.workers.filter(function (w) { return w.status === "verified"; }).length, nO = S.bookings.filter(function (b) { return b.status === "requested"; }).length;
+    var radar = '<div class="radar"><div class="rd"><i style="left:52px;top:18px"></i><i style="left:22px;top:50px"></i><i style="left:60px;top:58px"></i></div><div style="flex:1;min-width:0"><div style="font-size:.8rem;opacity:.8">आपके इलाके में</div><div><b>' + nW + '</b> जाँचे हुए कारीगर · <b style="color:#ffb27f">' + nO + '</b> खुले काम</div><select id="f-area" aria-label="इलाका">' + AREAS.map(function (a) { return "<option" + (a === area(d) ? " selected" : "") + ">" + esc(a) + "</option>"; }).join("") + "</select></div></div>";
+    var seg = '<div class="seg">' + [["std","सामान्य","कभी भी"],["inst","⚡ 30 मिनट","विज़िट ₹99"],["day","दिहाड़ी","रोज़ के हिसाब से"],["theka","ठेका","पूरा प्रोजेक्ट"]].slice(0, 4).map(function (m) { return '<button data-a="mode" data-v="' + m[0] + '" aria-pressed="' + (d.mode === m[0]) + '">' + m[1] + "<small>" + m[2] + "</small></button>"; }).join("") + "</div>";
+    var search = '<input id="f-search" type="search" placeholder="🔍 कारीगर या काम खोजें (जैसे: नल, पेंट)" value="' + esc(S.q || "") + '">';
+    var qi = ["inst", "std"].indexOf(d.mode) >= 0 ? '<div><div class="muted" style="margin-bottom:6px;font-weight:700">आम समस्या चुनें</div><div class="pillrow">' + (ISSUES[d.service] || []).map(function (t) { return '<button data-a="issue" data-v="' + esc(t) + '" aria-pressed="' + (d.detail.indexOf(t) === 0) + '">' + esc(t) + "</button>"; }).join("") + "</div></div>" : "";
+    var modeBox = "";
+    if (d.mode === "day") modeBox = '<div class="step2"><div><b>कारीगर कितने?</b><div class="muted">टीम का साइज़</div></div><div class="ctl"><button data-a="wk" data-v="-1">−</button><b>' + (d.workers || 1) + '</b><button data-a="wk" data-v="1">+</button></div></div><div class="step2"><div><b>कितने दिन?</b><div class="muted">8 घंटे की शिफ़्ट</div></div><div class="ctl"><button data-a="dy" data-v="-1">−</button><b>' + (d.days || 1) + '</b><button data-a="dy" data-v="1">+</button></div></div><div><div class="muted" style="margin-bottom:6px;font-weight:700">शुरू कब? (सुबह 9 बजे)</div><div class="pillrow">' + DAYS.map(function (t) { return '<button data-a="start" data-v="' + t + '" aria-pressed="' + ((d.start || "कल") === t) + '">' + t + "</button>"; }).join("") + "</div></div>";
+    if (d.mode === "theka") modeBox = '<div class="seg" style="grid-template-columns:1fr 1fr"><button data-a="mat" data-v="1" aria-pressed="' + !!d.mat + '">मटीरियल के साथ</button><button data-a="mat" data-v="0" aria-pressed="' + !d.mat + '">सिर्फ़ मज़दूरी</button></div><label>अनुमानित क्षेत्र: <b id="sqv">' + (d.sqft || 500) + ' sq ft</b><input id="f-sqft" type="range" min="250" max="5000" step="50" value="' + (d.sqft || 500) + '"></label><div class="muted">मुफ़्त साइट सर्वे और लिखित कोटेशन शामिल।</div>';
+    var showQty = !svc(d.service).fixed && (d.mode === "std" || d.mode === "inst");
+    var form = '<div class="card"><h2>नई बुकिंग</h2>' + search + seg +
+      '<div><div class="muted" style="margin-bottom:6px;font-weight:700">कौन सा काम करवाना है?</div><div class="tiles" id="tiles">' + SERVICES.map(function (x) {
+        return '<button class="tile" data-q="' + esc((x.en + " " + x.hi).toLowerCase()) + '" data-a="svc" data-v="' + x.id + '" aria-pressed="' + (x.id === d.service) + '">' + (PHOTOS[x.id] ? '<img class="ph" alt="" src="' + PHOTOS[x.id] + '">' : '<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICONS[x.id] + '"/></svg></span>') + '<span class="nm">' + nm(x) + "</span><small>" + esc(rateText(x)) + "</small></button>";
       }).join("") + "</div></div>" +
-      (s.fixed ? "" : '<label>कितना काम? (' + esc(s.unit) + ')<input id="f-qty" type="number" min="1" max="' + s.max + '" value="' + d.qty + '"></label>') +
-      '<label>क्वालिटी<select id="f-quality">' + q + "</select></label>" +
+      qi + modeBox +
+      (showQty ? '<label>कितना काम? (' + esc(s.unit) + ')<input id="f-qty" type="number" min="1" max="' + s.max + '" value="' + d.qty + '"></label>' : "") +
+      (showQty || d.mode === "inst" ? '<label>क्वालिटी<select id="f-quality">' + q + "</select></label>" : "") +
       '<label>काम की जानकारी<textarea id="f-detail" placeholder="क्या करवाना है?">' + esc(d.detail) + "</textarea></label>" +
       '<label>पता (टेस्ट में असली पता न लिखें)<input id="f-address" value="' + esc(d.address) + '"></label>' +
       '<div class="est" id="est">अनुमानित खर्च <b>' + est(d) + '</b><div class="muted">फ़ाइनल कोटेशन कारीगर विज़िट के बाद देगा।</div></div>' +
@@ -355,7 +406,7 @@
     var mine = S.bookings.filter(function (b) { return b.cust_phone === S.me.phone; });
     var list = mine.length ? mine.map(custCard).join("") : '<div class="card muted">अभी कोई बुकिंग नहीं।</div>';
     var hero = '<div class="hero"><h2>घर का काम, <span>भरोसे के कारीगर</span> से</h2><div class="chips"><span class="chip">✔ जाँचे हुए कारीगर</span><span class="chip">🔒 OTP से सुरक्षा</span><span class="chip">🛡 30 दिन की वारंटी</span><span class="chip">💵 काम के बाद कैश</span></div></div>';
-    return hero + (S.toast ? '<div class="toast" role="status">' + esc(S.toast) + "</div>" : "") + form + "<h2>मेरी बुकिंग</h2>" + list;
+    return hero + radar + (S.toast ? '<div class="toast" role="status">' + esc(S.toast) + "</div>" : "") + form + "<h2>मेरी बुकिंग</h2>" + list;
   }
 
   function head(b) {
@@ -382,7 +433,7 @@
     var ws = myWorkerStatus();
     if (ws === "none") return '<div class="card"><h2>पहले जुड़ें</h2><p class="muted">काम लेने के लिए कारीगर के रूप में आवेदन करना होगा।</p><button class="btn" data-a="join">आवेदन फ़ॉर्म भरें</button></div>';
     if (ws !== "verified") return '<div class="card"><h2>आवेदन जाँच में है</h2><p class="muted">हम आपसे फ़ोन पर बात करके आईडी देखेंगे। उसके बाद आपको काम दिखने लगेगा।</p></div>';
-    var open = S.bookings.filter(function (b) { return b.status === "requested"; });
+    var open = S.off ? [] : S.bookings.filter(function (b) { return b.status === "requested"; });
     var mine = S.bookings.filter(function (b) { return b.worker_phone === S.me.phone && b.status !== "cancelled"; });
     var o = open.length ? open.map(function (b) {
       return '<div class="card">' + head(b) + '<div class="row"><span class="muted">' + esc(b.est || "") + '</span><button class="btn" data-a="accept" data-id="' + esc(b.id) + '">काम लें</button></div></div>';
@@ -392,7 +443,8 @@
     var stats = '<div class="stats"><div class="stat"><b>' + dn.length + "</b><span>पूरे काम</span></div>" +
       '<div class="stat"><b>' + (mine.length - dn.length) + "</b><span>चालू काम</span></div>" +
       '<div class="stat"><b>' + inr(tot) + "</b><span>कुल कैश मिला</span></div></div>";
-    return stats + "<h2>नए अनुरोध</h2>" + o + "<h2>मेरे काम</h2>" + m;
+    var duty = '<div class="card duty"><div><b>' + (S.off ? "आप ऑफ़लाइन हैं" : "आप ऑनलाइन हैं") + '</b><div class="muted">' + (S.off ? "नए काम नहीं दिखेंगे" : "नए काम की सूचना दिखेगी") + '</div></div><button class="' + (S.off ? "" : "on") + '" data-a="duty">' + (S.off ? "ड्यूटी शुरू करें" : "ऑन ड्यूटी ✔") + "</button></div>";
+    return duty + stats + "<h2>नए अनुरोध</h2>" + o + "<h2>मेरे काम</h2>" + m;
   }
   function workCard(b) {
     var x = "", id = esc(b.id);
@@ -415,6 +467,13 @@
       applyCfg(c); render(); if (S.me) refresh(); return false;
     },
     svc: function (el) { var d = S.draft || (S.draft = newDraft()); d.service = el.dataset.v; d.qty = svc(el.dataset.v).dq; },
+    mode: function (el) { var d = S.draft; d.mode = el.dataset.v; },
+    issue: function (el) { S.draft.detail = el.dataset.v + ": "; },
+    wk: function (el) { var d = S.draft; d.workers = Math.max(1, Math.min(20, d.workers + Number(el.dataset.v))); },
+    dy: function (el) { var d = S.draft; d.days = Math.max(1, Math.min(30, d.days + Number(el.dataset.v))); },
+    start: function (el) { S.draft.start = el.dataset.v; },
+    mat: function (el) { S.draft.mat = el.dataset.v === "1"; },
+    duty: function () { S.off = !S.off; try { localStorage.setItem("gm_off", S.off ? "1" : ""); } catch (e) {} },
     menu: function () { S.drawer = !S.drawer; },
     nav: async function (el) {
       var v = el.dataset.v; S.view = v === "home" ? "" : v; S.wipe = false; S.drawer = false;
@@ -465,7 +524,7 @@
       S.busy = true; S.error = ""; render();
       try {
         await api("", { method: "POST", headers: Object.assign({ Prefer: "return=minimal" }, H), body: JSON.stringify({
-          service: d.service, detail: d.detail.trim(), qty: s.fixed ? 1 : d.qty, quality: d.quality, address: d.address.trim(),
+          service: d.service, detail: modeTag(d) + d.detail.trim(), qty: d.mode === "day" ? d.workers * d.days : (d.mode === "theka" ? d.sqft : (s.fixed ? 1 : d.qty)), quality: d.quality, address: area(d) + " · " + d.address.trim(),
           status: "requested", est: est(d), otp: String(1000 + Math.floor(Math.random() * 9000)), cust_name: S.me.name, cust_phone: S.me.phone
         }) });
         S.draft = newDraft();
@@ -506,6 +565,8 @@
   document.addEventListener("input", function (e) {
     var t = e.target, d = S.draft;
     if (!d) return;
+    if (t.id === "f-sqft") { d.sqft = Number(t.value); document.getElementById("sqv").textContent = d.sqft + " sq ft"; document.getElementById("est").innerHTML = 'अनुमानित खर्च <b>' + est(d) + '</b><div class="muted">फ़ाइनल कोटेशन सर्वे के बाद।</div>'; return; }
+    if (t.id === "f-search") { S.q = t.value; var q = t.value.trim().toLowerCase(); Array.prototype.forEach.call(document.querySelectorAll("#tiles .tile"), function (b) { b.style.display = !q || b.dataset.q.indexOf(q) >= 0 ? "" : "none"; }); return; }
     if (t.id === "f-qty") { d.qty = Math.max(1, Number(t.value) || 1); document.getElementById("est").innerHTML = 'अनुमानित खर्च <b>' + est(d) + '</b><div class="muted">फ़ाइनल कोटेशन कारीगर विज़िट के बाद देगा।</div>'; }
     else if (t.id === "f-detail") d.detail = t.value;
     else if (t.id === "f-address") d.address = t.value;
@@ -513,6 +574,7 @@
   document.addEventListener("change", function (e) {
     var t = e.target, d = S.draft;
     if (!d) return;
+    if (t.id === "f-area") { d.area = t.value; return; }
     if (t.id === "f-service") { d.service = t.value; d.qty = svc(t.value).dq; render(); }
     else if (t.id === "f-quality") { d.quality = Number(t.value); render(); }
   });
