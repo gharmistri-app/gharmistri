@@ -145,8 +145,13 @@
   input[type=range] { width:100%; accent-color:#ff7a2f; }
 
   body { padding-bottom:96px; }
-  .wrap > .row:first-child { background:#0f1b33; border-radius:20px; padding:10px 12px; flex-wrap:nowrap; }
-  .wrap > .row:first-child h1 { color:#fff; font-size:1.25rem; }
+  .wrap > .row:first-child { background:#0f1b33; border-radius:0 0 22px 22px; margin:-16px -16px 0; padding:calc(12px + env(safe-area-inset-top, 0px)) 14px 12px; flex-wrap:nowrap; gap:8px; }
+  .wrap > .row:first-child .brand { gap:8px; min-width:0; flex:none; }
+  .wrap > .row:first-child .brand img { width:32px; height:32px; }
+  .wrap > .row:first-child h1 { color:#fff; font-size:1.15rem; white-space:nowrap; flex:none; line-height:1.1; }
+  .wrap > .row:first-child .menubtn { width:36px; height:36px; }
+  .hello { max-width:84px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .helpb { white-space:nowrap; padding:5px 9px; }
   .wrap > .row:first-child h1 span { color:#ff8a3d; }
   .hello { color:#cfd8ea; font-size:.82rem; text-align:right; line-height:1.2; }
   .hello b { color:#fff; display:block; font-size:.95rem; }
@@ -509,7 +514,7 @@
     });
   }
   var SUPPORT_PHONE = ""; /* यहाँ सपोर्ट का 10 अंक का नंबर लिखें, जैसे "9876543210" */
-  var APP_VERSION = "0.9.7 टेस्ट";
+  var APP_VERSION = "0.9.8 टेस्ट";
   var SKILLS = [["plumbing","प्लंबर"],["tile","टाइल फिटिंग"],["paint","पेंटर"],["brick","ईंट की चिनाई"],["carpenter","बढ़ई"],["pop","पीओपी वर्क"],["glass","काँच फिटिंग"],["electrician","इलेक्ट्रीशियन"],["labour","मज़दूर"]];
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
