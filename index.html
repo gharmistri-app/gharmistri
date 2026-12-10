@@ -192,6 +192,11 @@
   a.btn { display:block; text-align:center; text-decoration:none; color:#1b0d03; }
   a.btn.dark { background:#0f1b33; color:#fff; box-shadow:none; }
   #bnav .in { grid-template-columns:repeat(4,1fr); }
+  .icard .en, .tcard .en { font-size:.9rem; } .icard .hi, .tcard .hi { font-size:.78rem; color:var(--muted); font-weight:600; }
+  .icard small, .tcard small { font-size:.72rem; } .fee { font-size:.66rem; } .tagp { font-size:.66rem; }
+  .sech h2 { font-size:1.02rem; } .segn button { font-size:.8rem; } .rb { font-size:.7rem; } .rb b { font-size:.9rem; }
+  .tcard .btn { padding:9px; font-size:.88rem; } .tgrid button { font-size:.7rem; }
+  .grid2 > .icard:last-child:nth-child(odd) { grid-column:1 / -1; }
 </style>
 </head>
 <body>
@@ -452,6 +457,9 @@
     "कारीगर मोड चालू है। ग्राहक मोड के लिए ☰ मेन्यू खोलें।": ["Craftsman mode is on. Open the ☰ menu to switch to customer mode.", "ਕਾਰੀਗਰ ਮੋਡ ਚਾਲੂ ਹੈ। ਗਾਹਕ ਮੋਡ ਲਈ ☰ ਮੀਨੂ ਖੋਲ੍ਹੋ।"],
     "👤 ग्राहक मोड": ["👤 Customer mode", "👤 ਗਾਹਕ ਮੋਡ"], "🔧 कारीगर मोड": ["🔧 Craftsman mode", "🔧 ਕਾਰੀਗਰ ਮੋਡ"], "नमस्ते,": ["Hello,", "ਸਤ ਸ੍ਰੀ ਅਕਾਲ,"],
     " (फ़ीस ": [" (fee ", " (ਫ਼ੀਸ "], " सहित)": [" included)", " ਸਮੇਤ)"], " मिस्त्री + ": [" mistri + ", " ਮਿਸਤਰੀ + "], " हेल्पर × ": [" helpers × ", " ਹੈਲਪਰ × "], "मेरी बुकिंग": ["My bookings", "ਮੇਰੀ ਬੁਕਿੰਗ"],
+    "नींव से फ़िनिशिंग तक": ["Foundation to finishing", "ਨੀਂਹ ਤੋਂ ਫ਼ਿਨਿਸ਼ਿੰਗ ਤੱਕ"], "दीवार, बाउंड्री, प्लास्टर": ["Walls, boundary, plaster", "ਕੰਧ, ਬਾਊਂਡਰੀ, ਪਲਾਸਟਰ"], "अंदर-बाहर पेंट, पुट्टी": ["Interior/exterior paint, putty", "ਅੰਦਰ-ਬਾਹਰ ਪੇਂਟ, ਪੁੱਟੀ"], "फ़र्श, दीवार, ग्रेनाइट": ["Floor, wall, granite", "ਫ਼ਰਸ਼, ਕੰਧ, ਗ੍ਰੇਨਾਈਟ"],
+    "दरवाज़े, अलमारी, फ़र्नीचर": ["Doors, cupboards, furniture", "ਦਰਵਾਜ਼ੇ, ਅਲਮਾਰੀ, ਫ਼ਰਨੀਚਰ"], "पाइपलाइन, बाथरूम फिटिंग": ["Pipeline, bathroom fittings", "ਪਾਈਪਲਾਈਨ, ਬਾਥਰੂਮ ਫਿਟਿੰਗ"], "नई वायरिंग, पैनल, फ़िटिंग": ["New wiring, panel, fittings", "ਨਵੀਂ ਵਾਇਰਿੰਗ, ਪੈਨਲ, ਫਿਟਿੰਗ"], "सीलिंग, कॉर्निस, डिज़ाइन": ["Ceiling, cornice, design", "ਸੀਲਿੰਗ, ਕਾਰਨਿਸ, ਡਿਜ਼ਾਈਨ"], "खिड़की, पार्टिशन, शीशा": ["Windows, partition, mirror", "ਖਿੜਕੀ, ਪਾਰਟੀਸ਼ਨ, ਸ਼ੀਸ਼ਾ"],
+    "इलेक्ट्रिकल वायरिंग": ["Electrical wiring", "ਇਲੈਕਟ੍ਰੀਕਲ ਵਾਇਰਿੰਗ"], "काँच और एल्यूमिनियम": ["Glass & aluminium", "ਸ਼ੀਸ਼ਾ ਅਤੇ ਐਲੂਮੀਨੀਅਮ"], "सिर्फ़ मज़दूरी ₹": ["Labour only ₹", "ਸਿਰਫ਼ ਮਜ਼ਦੂਰੀ ₹"], "/वर्ग फुट": ["/sq ft", "/ਵਰਗ ਫੁੱਟ"],
     "ऐप": ["App", "ਐਪ"]
   };
   var TK = Object.keys(T).sort(function (a, b) { return b.length - a.length; });
@@ -467,7 +475,7 @@
     });
   }
   var SUPPORT_PHONE = ""; /* यहाँ सपोर्ट का 10 अंक का नंबर लिखें, जैसे "9876543210" */
-  var APP_VERSION = "0.9 टेस्ट";
+  var APP_VERSION = "0.9.1 टेस्ट";
   var SKILLS = [["plumbing","प्लंबर"],["tile","टाइल फिटिंग"],["paint","पेंटर"],["brick","ईंट की चिनाई"],["carpenter","बढ़ई"],["pop","पीओपी वर्क"],["glass","काँच फिटिंग"],["electrician","इलेक्ट्रीशियन"],["labour","मज़दूर"]];
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -660,12 +668,15 @@
   ];
   var INST = { plumbing: "नल, पाइप, मोटर", electrician: "वायरिंग, स्विच, MCB", carpenter: "ताला, दरवाज़े, दराज़", glass: "स्लाइडिंग ट्रैक, टूटा काँच" };
   var THK = [
-    { id: "full", svc: "brick", en: "Full House Construction", hi: "पूरा घर निर्माण", mat: [1500, 2000], lab: [450, 650] },
-    { id: "paint", svc: "paint", en: "Painting & Putty", hi: "पेंटिंग और पुट्टी", mat: [25, 35], lab: [12, 18] },
-    { id: "tile", svc: "tile", en: "Tiles & Flooring", hi: "टाइल और फ़्लोरिंग", mat: [90, 130], lab: [40, 60] },
-    { id: "carp", svc: "carpenter", en: "Carpentry & Interiors", hi: "बढ़ईगिरी और इंटीरियर", mat: [600, 900], lab: [300, 450] },
-    { id: "plumb", svc: "plumbing", en: "Plumbing & Sanitary", hi: "प्लंबिंग और सैनिटरी", mat: [150, 250], lab: [80, 120] },
-    { id: "pop", svc: "pop", en: "POP & False Ceiling", hi: "पीओपी और फॉल्स सीलिंग", mat: [80, 120], lab: [40, 60] }
+    { id: "full", svc: "brick", en: "Full House Construction", hi: "पूरा घर निर्माण", sub: "नींव से फ़िनिशिंग तक", mat: [1500, 2000], lab: [450, 650] },
+    { id: "brick", svc: "brick", en: "Brick & Masonry", hi: "ईंट की चिनाई", sub: "दीवार, बाउंड्री, प्लास्टर", mat: [300, 450], lab: [120, 180] },
+    { id: "paint", svc: "paint", en: "Painting & Putty", hi: "पेंटिंग और पुट्टी", sub: "अंदर-बाहर पेंट, पुट्टी", mat: [25, 35], lab: [12, 18] },
+    { id: "tile", svc: "tile", en: "Tiles & Flooring", hi: "टाइल और फ़्लोरिंग", sub: "फ़र्श, दीवार, ग्रेनाइट", mat: [90, 130], lab: [40, 60] },
+    { id: "carp", svc: "carpenter", en: "Carpentry & Interiors", hi: "बढ़ईगिरी और इंटीरियर", sub: "दरवाज़े, अलमारी, फ़र्नीचर", mat: [600, 900], lab: [300, 450] },
+    { id: "plumb", svc: "plumbing", en: "Plumbing & Sanitary", hi: "प्लंबिंग और सैनिटरी", sub: "पाइपलाइन, बाथरूम फिटिंग", mat: [150, 250], lab: [80, 120] },
+    { id: "elec", svc: "electrician", en: "Electrical Wiring", hi: "इलेक्ट्रिकल वायरिंग", sub: "नई वायरिंग, पैनल, फ़िटिंग", mat: [120, 200], lab: [50, 80] },
+    { id: "pop", svc: "pop", en: "POP & False Ceiling", hi: "पीओपी और फॉल्स सीलिंग", sub: "सीलिंग, कॉर्निस, डिज़ाइन", mat: [80, 120], lab: [40, 60] },
+    { id: "glass", svc: "glass", en: "Glass & Aluminium", hi: "काँच और एल्यूमिनियम", sub: "खिड़की, पार्टिशन, शीशा", mat: [350, 600], lab: [80, 150] }
   ];
   var FEE_DAY = 150; /* प्लेटफ़ॉर्म बुकिंग फ़ीस, अभी सिर्फ़ सुझाव */
   var FEE_INST = 99;
@@ -684,7 +695,9 @@
     var day = '<div class="sech" id="sec-day"><h2>दिहाड़ी कारीगर</h2><span class="tagp b">8 घंटे की शिफ़्ट</span></div><div class="hs">' + TEAMS.map(function (t) {
       return '<div class="tcard"><div class="t">' + thumb(t.svc) + "<div>" + bil(t.en, t.hi) + "<br><small class=\"muted\">" + esc(t.sub) + '</small></div></div><div class="rates"><div class="rb">' + esc(t.l1) + "<b>" + inr(t.r1) + "/दिन</b></div>" + (t.r2 ? '<div class="rb">' + esc(t.l2) + "<b>" + inr(t.r2) + "/दिन</b></div>" : "") + '</div><button class="btn" data-a="goday" data-v="' + t.id + '">बुक करें →</button></div>';
     }).join("") + "</div>";
-    var th = '<div class="sech" id="sec-theka"><h2>ठेका</h2><span class="tagp">मुफ़्त साइट सर्वे</span></div><div class="card"><div><b>ठेके का काम</b><div class="muted">पूरे प्रोजेक्ट वर्ग फुट या तय कॉन्ट्रैक्ट पर</div></div><div class="chipr"><span>पूरा घर</span><span>पेंट</span><span>टाइल</span><span>पीओपी</span></div><button class="btn" data-a="gotheka">मुफ़्त साइट क्वोट लें →</button></div>';
+    var th = '<div class="sech" id="sec-theka"><h2>ठेका</h2><span class="tagp">मुफ़्त साइट सर्वे</span></div><div class="grid2">' + THK.map(function (t) {
+      return '<button class="icard" data-a="gotheka" data-v="' + t.id + '"><div class="t">' + thumb(t.svc) + "<div>" + bil(t.en, t.hi) + "</div></div><small>" + esc(t.sub) + '</small><span class="fee" style="background:#e7f8ee;color:#15703a">सिर्फ़ मज़दूरी ₹' + t.lab[0] + "–" + t.lab[1] + "/वर्ग फुट</span></button>";
+    }).join("") + "</div>";
     return seg + toastBar() + inst + day + th;
   }
   function instView() {
@@ -832,7 +845,7 @@
     jump: function (el) { var e = document.getElementById(el.dataset.v); if (e) e.scrollIntoView({ behavior: "smooth", block: "start" }); return false; },
     goinst: function (el) { var d = dd(); d.svc = el.dataset.v; d.detail = ""; S.view = "inst"; window.scrollTo(0, 0); },
     goday: function (el) { var d = dd(); d.team = el.dataset.v; S.view = "day"; window.scrollTo(0, 0); },
-    gotheka: function () { S.view = "theka"; window.scrollTo(0, 0); },
+    gotheka: function (el) { if (el && el.dataset.v) dd().tk = el.dataset.v; S.view = "theka"; window.scrollTo(0, 0); },
     cnt: function (el) { var d = dd(), k = el.dataset.k, lim = { m: [1, 10], h: [0, 20], days: [1, 30] }[k]; d[k] = Math.max(lim[0], Math.min(lim[1], d[k] + Number(el.dataset.v))); },
     when: function (el) { dd().when = el.dataset.v; },
     tk: function (el) { dd().tk = el.dataset.v; },
