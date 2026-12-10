@@ -509,7 +509,7 @@
     });
   }
   var SUPPORT_PHONE = ""; /* यहाँ सपोर्ट का 10 अंक का नंबर लिखें, जैसे "9876543210" */
-  var APP_VERSION = "0.9.6 टेस्ट";
+  var APP_VERSION = "0.9.7 टेस्ट";
   var SKILLS = [["plumbing","प्लंबर"],["tile","टाइल फिटिंग"],["paint","पेंटर"],["brick","ईंट की चिनाई"],["carpenter","बढ़ई"],["pop","पीओपी वर्क"],["glass","काँच फिटिंग"],["electrician","इलेक्ट्रीशियन"],["labour","मज़दूर"]];
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -738,7 +738,7 @@
     var th = '<div class="sech" id="sec-theka"><h2>ठेका</h2><span class="tagp">मुफ़्त साइट सर्वे</span></div><div class="cgrid">' + THK.map(function (t) {
       return cc("gotheka", t.id, t.svc, t.en, t.hi, t.sub, "सिर्फ़ मज़दूरी ₹" + t.lab[0] + "–" + t.lab[1] + "/वर्ग फुट", true);
     }).join("") + "</div>";
-    return seg + toastBar() + (tab === "day" ? day : tab === "theka" ? th : inst);
+    return seg + toastBar() + (tab === "day" ? day : tab === "theka" ? th : inst + day + th);
   }
   function instView() {
     var d = dd(), x = svc(d.svc || "plumbing");
