@@ -509,7 +509,7 @@
     });
   }
   var SUPPORT_PHONE = ""; /* यहाँ सपोर्ट का 10 अंक का नंबर लिखें, जैसे "9876543210" */
-  var APP_VERSION = "0.9.5 टेस्ट";
+  var APP_VERSION = "0.9.6 टेस्ट";
   var SKILLS = [["plumbing","प्लंबर"],["tile","टाइल फिटिंग"],["paint","पेंटर"],["brick","ईंट की चिनाई"],["carpenter","बढ़ई"],["pop","पीओपी वर्क"],["glass","काँच फिटिंग"],["electrician","इलेक्ट्रीशियन"],["labour","मज़दूर"]];
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -727,7 +727,7 @@
     function cc(act, id, svcid, en, hi, sub, tag, green) {
       return '<button class="cc" data-a="' + act + '" data-v="' + id + '"><div class="cch">' + thumb(svcid) + "<div><div>" + bil(en, hi) + "</div><small>" + esc(sub) + '</small></div></div><span class="ct' + (green ? " g" : "") + '">' + tag + "</span></button>";
     }
-    var inst = '<div class="sech" id="sec-inst"><h2>इंस्टेंट सर्विस</h2><span class="tagp">रेट विज़िट के बाद</span></div><div class="cgrid">' + SERVICES.map(function (x) {
+    var inst = '<div class="sech" id="sec-inst"><h2>इंस्टेंट सर्विस</h2><span class="tagp">रेट विज़िट के बाद</span></div><div class="cgrid">' + ["plumbing", "electrician", "carpenter", "glass"].map(svc).map(function (x) {
       return cc("goinst", x.id, x.id, x.en, x.hi, INST[x.id] || "", "रेट विज़िट के बाद · ₹" + FEE_INST + " बुकिंग फ़ीस");
     }).join("") + "</div>";
     var day = '<div class="sech" id="sec-day"><h2>दिहाड़ी कारीगर</h2><span class="tagp b">8 घंटे की शिफ़्ट</span></div>' + TEAMS.filter(function (t) { return t.r2; }).map(function (t) {
