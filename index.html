@@ -234,6 +234,36 @@
   .hdr-r { display:flex; align-items:center; gap:10px; }
   .pkg { display:flex; align-items:center; gap:10px; background:#f3f5fa; border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
   .pkg .coin { width:30px; height:30px; border-radius:50%; background:#fff1e6; color:#d9540b; display:flex; align-items:center; justify-content:center; font-weight:800; flex:none; }
+  /* ---- v1.0 पॉलिश ---- */
+  .wrap > .row:first-child { background:linear-gradient(135deg,#0f1b33 0%,#1a2d52 100%); box-shadow:0 8px 24px rgba(15,27,51,.25); }
+  .hero2 { position:relative; overflow:hidden; background:linear-gradient(135deg,#ff7a2f 0%,#ff9a4d 55%,#ffb27f 100%); color:#fff; border-radius:20px; padding:14px 16px; box-shadow:0 10px 24px rgba(255,122,47,.32); }
+  .hero2::after { content:""; position:absolute; right:-30px; top:-30px; width:130px; height:130px; border-radius:50%; background:rgba(255,255,255,.16); }
+  .hero2 h2 { font-size:1.2rem; line-height:1.2; color:#fff; margin:0 0 8px; position:relative; z-index:1; }
+  .hero2 .hc { display:flex; gap:6px; overflow-x:auto; padding-bottom:2px; position:relative; z-index:1; scrollbar-width:none; }
+  .hero2 .hc::-webkit-scrollbar { display:none; }
+  .hero2 .hc span { flex:none; background:rgba(255,255,255,.22); border:1px solid rgba(255,255,255,.35); border-radius:99px; padding:4px 10px; font-size:.72rem; font-weight:700; }
+  .how { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:10px; position:relative; z-index:1; }
+  .how div { background:rgba(15,27,51,.22); border-radius:12px; padding:6px 4px; text-align:center; font-size:.66rem; font-weight:700; line-height:1.2; }
+  .how b { display:block; font-size:.95rem; }
+  .sech h2::before { content:""; display:inline-block; width:4px; height:15px; border-radius:3px; background:linear-gradient(#ff7a2f,#d9540b); margin-right:7px; vertical-align:-2px; }
+  .cc, .wc, .tgrid button, .pillrow button, .seg button, .segn button, .btn, .bk { transition:transform .15s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease; }
+  .cc:active, .tgrid button:active, .btn:active, .bk:active { transform:scale(.97); }
+  .cc:hover, .wc:hover { box-shadow:0 8px 20px rgba(24,36,64,.12); }
+  @keyframes rise { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+  #app.anim > * { animation:rise .42s cubic-bezier(.2,.8,.2,1) both; }
+  #app.anim > *:nth-child(2) { animation-delay:.05s; } #app.anim > *:nth-child(3) { animation-delay:.1s; } #app.anim > *:nth-child(4) { animation-delay:.15s; } #app.anim > *:nth-child(n+5) { animation-delay:.2s; }
+  #bnav { left:12px; right:12px; bottom:calc(8px + env(safe-area-inset-bottom, 0px)); border-radius:22px; border:1px solid var(--line); box-shadow:0 12px 32px rgba(15,27,51,.2); padding:5px; background:rgba(255,255,255,.92); }
+  #bnav button[aria-current="page"] { background:linear-gradient(135deg,#ff7a2f,#ff9a4d); color:#fff; border-radius:16px; box-shadow:0 6px 14px rgba(255,122,47,.35); }
+  body { padding-bottom:104px; }
+  .bigotp b { display:flex; justify-content:center; gap:8px; letter-spacing:0; }
+  .bigotp b span { width:42px; height:54px; border-radius:12px; background:#fff; border:2px solid #ffb27f; display:flex; align-items:center; justify-content:center; font-size:1.8rem; box-shadow:0 4px 10px rgba(217,84,11,.18); }
+  .okbar { box-shadow:0 4px 12px rgba(21,112,58,.12); }
+  .confetti { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:40; }
+  .confetti span { position:absolute; top:-14px; width:9px; height:14px; border-radius:2px; animation:fall 2.4s ease-in forwards; opacity:0; }
+  @keyframes fall { 0% { transform:translateY(0) rotate(0); opacity:1; } 100% { transform:translateY(105vh) rotate(540deg); opacity:0; } }
+  #offl { position:fixed; left:12px; right:12px; top:calc(8px + env(safe-area-inset-top, 0px)); z-index:60; background:#b91c1c; color:#fff; border-radius:12px; padding:9px 12px; font-weight:700; font-size:.85rem; text-align:center; display:none; box-shadow:0 8px 20px rgba(0,0,0,.25); }
+  body.off #offl { display:block; }
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
 </style>
 </head>
 <body>
@@ -499,6 +529,7 @@
     "इलेक्ट्रिकल वायरिंग": ["Electrical wiring", "ਇਲੈਕਟ੍ਰੀਕਲ ਵਾਇਰਿੰਗ"], "काँच और एल्यूमिनियम": ["Glass & aluminium", "ਸ਼ੀਸ਼ਾ ਅਤੇ ਐਲੂਮੀਨੀਅਮ"], "सिर्फ़ मज़दूरी ₹": ["Labour only ₹", "ਸਿਰਫ਼ ਮਜ਼ਦੂਰੀ ₹"], "/वर्ग फुट": ["/sq ft", "/ਵਰਗ ਫੁੱਟ"],
     "फ़र्श, दीवार टाइल, मरम्मत": ["Floor, wall tiles, repair", "ਫ਼ਰਸ਼, ਕੰਧ ਟਾਈਲ, ਮੁਰੰਮਤ"], "दीवार, चिनाई, मरम्मत": ["Walls, masonry, repair", "ਕੰਧ, ਚਿਣਾਈ, ਮੁਰੰਮਤ"], "सीलिंग, कॉर्निस, मरम्मत": ["Ceiling, cornice, repair", "ਸੀਲਿੰਗ, ਕਾਰਨਿਸ, ਮੁਰੰਮਤ"], "टच-अप, सीलन, दीवार": ["Touch-up, dampness, wall", "ਟੱਚ-ਅੱਪ, ਸਲ੍ਹਾਬ, ਕੰਧ"], "सफ़ाई, मलबा, सामान शिफ्ट": ["Cleaning, debris, shifting", "ਸਫ਼ਾਈ, ਮਲਬਾ, ਸਮਾਨ ਸ਼ਿਫ਼ਟ"],
     "पैकेज इंडिकेटर": ["Package indicator", "ਪੈਕੇਜ ਇੰਡੀਕੇਟਰ"], "/दिन प्रत्येक = ": ["/day each = ", "/ਦਿਨ ਹਰੇਕ = "], " दिन = ": [" days = ", " ਦਿਨ = "], "तारीख चुनें (सुबह 9 बजे)": ["Select date (9 AM)", "ਤਾਰੀਖ਼ ਚੁਣੋ (ਸਵੇਰੇ 9 ਵਜੇ)"], "❓ मदद": ["❓ Help", "❓ ਮਦਦ"], "अनुमानित बजट: ": ["Estimated budget: ", "ਅੰਦਾਜ਼ਨ ਬਜਟ: "],
+    "आज क्या बनवाना है?": ["What do you want built today?", "ਅੱਜ ਕੀ ਬਣਵਾਉਣਾ ਹੈ?"], "बुक करें": ["Book", "ਬੁੱਕ ਕਰੋ"], "कारीगर आए": ["Craftsman arrives", "ਕਾਰੀਗਰ ਆਵੇ"], "OTP से शुरू": ["Start with OTP", "OTP ਨਾਲ ਸ਼ੁਰੂ"], "काम पूरा, कैश दें": ["Work done, pay cash", "ਕੰਮ ਪੂਰਾ, ਕੈਸ਼ ਦਿਓ"], "⚠ इंटरनेट नहीं है": ["⚠ No internet connection", "⚠ ਇੰਟਰਨੈੱਟ ਨਹੀਂ ਹੈ"],
     "ऐप": ["App", "ਐਪ"]
   };
   var TK = Object.keys(T).sort(function (a, b) { return b.length - a.length; });
@@ -514,7 +545,7 @@
     });
   }
   var SUPPORT_PHONE = ""; /* यहाँ सपोर्ट का 10 अंक का नंबर लिखें, जैसे "9876543210" */
-  var APP_VERSION = "0.9.8 टेस्ट";
+  var APP_VERSION = "1.0 टेस्ट";
   var SKILLS = [["plumbing","प्लंबर"],["tile","टाइल फिटिंग"],["paint","पेंटर"],["brick","ईंट की चिनाई"],["carpenter","बढ़ई"],["pop","पीओपी वर्क"],["glass","काँच फिटिंग"],["electrician","इलेक्ट्रीशियन"],["labour","मज़दूर"]];
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -599,6 +630,7 @@
     if (S.view === "profile") { app.innerHTML = profileView(); return; }
     if (S.view === "help") { app.innerHTML = helpView(); return; }
     var v = S.view;
+    var sig = v + "|" + (S.tab || "") + "|" + S.role + "|" + (S.sel || ""); app.classList.toggle("anim", sig !== S._sig); S._sig = sig;
     document.body.classList.toggle("sub", ["inst", "day", "theka", "done"].indexOf(v) >= 0);
     app.innerHTML = v === "bookings" ? bookingsView() : v === "inst" ? instView() : v === "day" ? dayView() : v === "theka" ? thekaView() : v === "done" ? doneView() :
       (S.role === "customer" ? homeView() : '<div class="note">कारीगर मोड चालू है। ग्राहक मोड के लिए ☰ मेन्यू खोलें।</div>' + workerView());
@@ -743,7 +775,8 @@
     var th = '<div class="sech" id="sec-theka"><h2>ठेका</h2><span class="tagp">मुफ़्त साइट सर्वे</span></div><div class="cgrid">' + THK.map(function (t) {
       return cc("gotheka", t.id, t.svc, t.en, t.hi, t.sub, "सिर्फ़ मज़दूरी ₹" + t.lab[0] + "–" + t.lab[1] + "/वर्ग फुट", true);
     }).join("") + "</div>";
-    return seg + toastBar() + (tab === "day" ? day : tab === "theka" ? th : inst + day + th);
+    var hero2 = '<div class="hero2"><h2>आज क्या बनवाना है?</h2><div class="hc"><span>✔ जाँचे हुए कारीगर</span><span>🔒 OTP से सुरक्षा</span><span>🛡 30 दिन की वारंटी</span><span>💵 काम के बाद कैश</span></div><div class="how"><div><b>1</b>बुक करें</div><div><b>2</b>कारीगर आए</div><div><b>3</b>OTP से शुरू</div><div><b>4</b>काम पूरा, कैश दें</div></div></div>';
+    return (tab === "inst" ? hero2 : "") + seg + toastBar() + (tab === "day" ? day : tab === "theka" ? th : inst + day + th);
   }
   function instView() {
     var d = dd(), x = svc(d.svc || "plumbing");
@@ -776,13 +809,18 @@
       '<label>पता (टेस्ट में असली पता न लिखें)<input id="f-address" value="' + esc(d.address) + '" placeholder="साइट का पता / लैंडमार्क"></label>' +
       '<button class="btn" data-a="submittk"' + (S.busy ? " disabled" : "") + ">मुफ़्त साइट माप और क्वोट बुक करें</button></div>";
   }
+  function confetti() {
+    var cols = ["#ff7a2f", "#22c55e", "#3b82f6", "#f59e0b", "#ec4899", "#8b5cf6"], h = "";
+    for (var i = 0; i < 28; i++) h += '<span style="left:' + Math.round(Math.random() * 100) + "%;background:" + cols[i % 6] + ";animation-delay:" + (Math.random() * 0.6).toFixed(2) + "s;animation-duration:" + (1.8 + Math.random() * 1.2).toFixed(2) + 's"></span>';
+    return '<div class="confetti" aria-hidden="true">' + h + "</div>";
+  }
   function doneView() {
     var b = S.bookings.filter(function (x) { return String(x.id) === String(S.sel); })[0];
     if (!b) return subHead("बुकिंग", "bookings") + '<div class="card muted">बुकिंग नहीं मिली।</div>';
     var w = b.worker_name ? "<b>" + esc(b.worker_name) + '</b><div class="muted">' + esc(b.worker_phone || "") + "</div>" : '<div class="muted">कारीगर की तलाश जारी है…</div>';
     var call = b.worker_phone ? '<a class="btn dark" href="tel:' + esc(b.worker_phone) + '">📞 टीम को कॉल करें</a>' : '<button class="btn ghost" disabled>📞 टीम को कॉल करें</button>';
     return subHead(b.status === "cancelled" ? "बुकिंग रद्द" : "बुकिंग कन्फ़र्म ✔", "bookings") + '<div class="okbar">बुकिंग ID: #GM-' + esc(String(b.id).slice(-5).toUpperCase()) + "</div>" +
-      '<div class="bigotp">स्टार्ट OTP<b>' + esc(b.otp) + '</b><div class="muted">कारीगर के पहुँचने पर ही यह OTP बताएं</div></div>' +
+      (S.fresh === b.id ? confetti() : "") + '<div class="bigotp">स्टार्ट OTP<b>' + String(b.otp).split("").map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + '</b><div class="muted">कारीगर के पहुँचने पर ही यह OTP बताएं</div></div>' +
       '<div class="card"><h2>असाइन की गई टीम</h2>' + w + "</div>" +
       '<div class="card"><h2>काम का विवरण</h2><div>' + esc(b.detail || "") + '</div><div class="muted">' + esc(b.address || "") + "</div></div>" +
       '<div class="card"><h2>खर्च का सार</h2><div class="kv"><span>अनुमानित खर्च</span><b>' + esc(b.est || "") + "</b></div>" + (b.quote ? '<div class="kv"><span>कारीगर का कोटेशन</span><b>' + inr(b.quote) + "</b></div>" : "") + '<div class="muted">भुगतान अभी सिर्फ़ कैश है।</div></div>' + call + '<button class="btn ghost" data-a="nav" data-v="bookings">मेरी बुकिंग पर जाएं</button>';
@@ -795,9 +833,9 @@
     S.busy = true; S.error = ""; render();
     try {
       var rows = await api("", { method: "POST", headers: Object.assign({ Prefer: "return=representation" }, H), body: JSON.stringify(Object.assign({ status: "requested", quality: 0, otp: String(1000 + Math.floor(Math.random() * 9000)), cust_name: S.me.name, cust_phone: S.me.phone }, f)) });
-      S.sel = rows && rows[0] ? rows[0].id : null; S.view = "done"; S.draft = newDraft(); window.scrollTo(0, 0);
+      S.sel = rows && rows[0] ? rows[0].id : null; S.fresh = S.sel; S.view = "done"; try { navigator.vibrate && navigator.vibrate([20, 40, 20]); } catch (e) {} S.draft = newDraft(); window.scrollTo(0, 0);
     } catch (e) { S.error = "बुकिंग सेव नहीं हुई: " + e.message; }
-    S.busy = false; await refresh(); return false;
+    S.busy = false; await refresh(); S.fresh = null; return false;
   }
   function customerView() {
     var d = S.draft || (S.draft = newDraft()), s = svc(d.service);
@@ -1031,6 +1069,12 @@
   if (!(cfg && cfg.url && cfg.key)) cfg = { url: "https://efwitznhqyewektgztmd.supabase.co", key: "sb_publishable_k2JOXfekikEF8HTjFdoiTQ_4EA002Rn" };
   if (cfg && cfg.url && cfg.key) applyCfg(cfg);
   S.me = loadMe();
+  (function () {
+    var o = document.createElement("div"); o.id = "offl"; o.setAttribute("role", "alert"); o.textContent = trs("⚠ इंटरनेट नहीं है", S.lang); document.body.appendChild(o);
+    function upd() { document.body.classList.toggle("off", navigator.onLine === false); }
+    window.addEventListener("online", upd); window.addEventListener("offline", upd); upd();
+    document.addEventListener("click", function (e) { try { if (e.target.closest && e.target.closest("[data-a]") && navigator.vibrate) navigator.vibrate(8); } catch (x) {} }, true);
+  })();
   document.documentElement.lang = S.lang;
   (function () { var n = { hi: ["घर ", "मिस्त्री"], en: ["Ghar ", "Mistri"], pa: ["ਘਰ ", "ਮਿਸਤਰੀ"] }[S.lang] || ["घर ", "मिस्त्री"]; document.querySelector("h1").innerHTML = n[0] + "<span>" + n[1] + "</span>"; })();
   render();
