@@ -278,6 +278,15 @@
   #bnav button svg { width:20px; height:20px; stroke-width:1.6; }
   #bnav button[aria-current="page"] { background:rgba(255,122,47,.13); color:#e8590c; box-shadow:none; font-weight:700; }
   #bnav button[aria-current="page"] svg { stroke-width:2; }
+  /* ---- v1.5 पारदर्शी हेडर ---- */
+  .wrap > .row:first-child { background:transparent; box-shadow:none; border-radius:0; margin:0 -16px 4px; padding:calc(10px + env(safe-area-inset-top, 0px)) 16px 6px; }
+  .wrap > .row:first-child h1 { color:#0f1b33; text-shadow:none; }
+  .wrap > .row:first-child h1 span { color:#ff7a2f; }
+  .wrap > .row:first-child .brand img { box-shadow:0 4px 12px rgba(15,27,51,.18); }
+  .wrap > .row:first-child .menubtn { background:#fff; border:1px solid rgba(15,27,51,.08); box-shadow:0 4px 12px rgba(15,27,51,.10); }
+  .wrap > .row:first-child .menubtn svg { stroke:#0f1b33; }
+  .hello { color:#6b7790; }
+  .hello b { color:#0f1b33; }
 </style>
 </head>
 <body>
@@ -559,7 +568,7 @@
     });
   }
   var SUPPORT_PHONE = ""; /* यहाँ सपोर्ट का 10 अंक का नंबर लिखें, जैसे "9876543210" */
-  var APP_VERSION = "1.4 टेस्ट";
+  var APP_VERSION = "1.5 टेस्ट";
   var SKILLS = [["plumbing","प्लंबर"],["tile","टाइल फिटिंग"],["paint","पेंटर"],["brick","ईंट की चिनाई"],["carpenter","बढ़ई"],["pop","पीओपी वर्क"],["glass","काँच फिटिंग"],["electrician","इलेक्ट्रीशियन"],["labour","मज़दूर"]];
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
