@@ -264,11 +264,25 @@
   #offl { position:fixed; left:12px; right:12px; top:calc(8px + env(safe-area-inset-top, 0px)); z-index:60; background:#b91c1c; color:#fff; border-radius:12px; padding:9px 12px; font-weight:700; font-size:.85rem; text-align:center; display:none; box-shadow:0 8px 20px rgba(0,0,0,.25); }
   body.off #offl { display:block; }
   @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
+  /* ---- v1.2 ब्रांड ---- */
+  .wrap > .row:first-child { padding-top:calc(14px + env(safe-area-inset-top, 0px)); padding-bottom:14px; }
+  .wrap > .row:first-child .brand { gap:10px; }
+  .wrap > .row:first-child .brand img { width:46px; height:46px; border-radius:13px; box-shadow:0 4px 12px rgba(0,0,0,.35), 0 0 0 2px rgba(255,255,255,.18); }
+  .wrap > .row:first-child h1 { font-size:1.65rem; font-weight:900; letter-spacing:.2px; text-shadow:0 2px 8px rgba(0,0,0,.3); }
+  .wrap > .row:first-child .menubtn { width:40px; height:40px; }
+  .hello { max-width:110px; }
+  /* ---- v1.3 स्लिम नेव ---- */
+  #bnav { left:18px; right:18px; bottom:calc(8px + env(safe-area-inset-bottom, 0px)); border-radius:20px; padding:3px 4px; background:rgba(255,255,255,.94); border:1px solid rgba(15,27,51,.06); box-shadow:0 8px 24px rgba(15,27,51,.14); }
+  #bnav .in { gap:2px; }
+  #bnav button { padding:5px 0 4px; gap:1px; font-size:.66rem; font-weight:500; color:#8a94a6; border-radius:16px; letter-spacing:.1px; }
+  #bnav button svg { width:20px; height:20px; stroke-width:1.6; }
+  #bnav button[aria-current="page"] { background:rgba(255,122,47,.13); color:#e8590c; box-shadow:none; font-weight:700; }
+  #bnav button[aria-current="page"] svg { stroke-width:2; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="row"><div class="brand"><button id="menubtn" class="menubtn" data-a="menu" aria-label="मेन्यू खोलें" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><img src="icon-192.png" alt=""><h1>घर मिस्त्री</h1></div><span class="hdr-r"><button class="helpb" data-a="nav" data-v="help">❓ मदद</button><span id="hello" class="hello"></span></span></div>
+  <div class="row"><div class="brand"><button id="menubtn" class="menubtn" data-a="menu" aria-label="मेन्यू खोलें" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><img src="icon-192.png" alt=""><h1>घर मिस्त्री</h1></div><span class="hdr-r"><span id="hello" class="hello"></span></span></div>
   <div id="status"></div>
   <div id="app"></div>
 </div>
@@ -545,7 +559,7 @@
     });
   }
   var SUPPORT_PHONE = ""; /* यहाँ सपोर्ट का 10 अंक का नंबर लिखें, जैसे "9876543210" */
-  var APP_VERSION = "1.1 टेस्ट";
+  var APP_VERSION = "1.4 टेस्ट";
   var SKILLS = [["plumbing","प्लंबर"],["tile","टाइल फिटिंग"],["paint","पेंटर"],["brick","ईंट की चिनाई"],["carpenter","बढ़ई"],["pop","पीओपी वर्क"],["glass","काँच फिटिंग"],["electrician","इलेक्ट्रीशियन"],["labour","मज़दूर"]];
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -613,7 +627,10 @@
     if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && document.getElementById("app").contains(a)) return;
     render();
   }
-  function render() { render0(); applyLang(); }
+  function saveNav() { try { localStorage.setItem("gm_nav", JSON.stringify({ v: S.view || "", t: S.tab || "inst", sel: S.sel || "", d: S.draft || null })); } catch (e) {} }
+  function render() { render0(); applyLang(); saveNav(); }
+  (function restoreNav() { try { var n = JSON.parse(localStorage.getItem("gm_nav") || "null"); if (!n) return; if (["inst", "day", "theka", "done"].indexOf(n.v) >= 0) S.view = n.v; if (["inst", "day", "theka"].indexOf(n.t) >= 0) S.tab = n.t; if (n.sel) S.sel = n.sel; if (n.d && typeof n.d === "object") S.draft = n.d; } catch (e) {} })();
+  document.addEventListener("input", function () { setTimeout(saveNav, 0); });
   function render0() {
     var st = document.getElementById("status");
     st.innerHTML = S.error ? '<div class="err" role="alert">' + esc(S.error) + "</div>" : (!S.loaded && S.me ? '<div class="note">लोड हो रहा है…</div>' : "");
@@ -775,8 +792,7 @@
     var th = '<div class="sech" id="sec-theka"><h2>ठेका</h2><span class="tagp">मुफ़्त साइट सर्वे</span></div><div class="cgrid">' + THK.map(function (t) {
       return cc("gotheka", t.id, t.svc, t.en, t.hi, t.sub, (t.lab ? "सिर्फ़ मज़दूरी ₹" + t.lab[0] + "–" + t.lab[1] + "/वर्ग फुट" : "रेट साइट विज़िट के बाद"), true);
     }).join("") + "</div>";
-    var hero2 = '<div class="hero2"><h2>आज क्या बनवाना है?</h2><div class="hc"><span>✔ जाँचे हुए कारीगर</span><span>🔒 OTP से सुरक्षा</span><span>🛡 30 दिन की वारंटी</span><span>💵 काम के बाद कैश</span></div><div class="how"><div><b>1</b>बुक करें</div><div><b>2</b>कारीगर आए</div><div><b>3</b>OTP से शुरू</div><div><b>4</b>काम पूरा, कैश दें</div></div></div>';
-    return (tab === "inst" ? hero2 : "") + seg + toastBar() + (tab === "day" ? day : tab === "theka" ? th : inst + day + th);
+    return seg + toastBar() + (tab === "day" ? day : tab === "theka" ? th : inst + day + th);
   }
   function instView() {
     var d = dd(), x = svc(d.svc || "plumbing");
