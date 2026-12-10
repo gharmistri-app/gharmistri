@@ -531,7 +531,7 @@
     "जाँचा हुआ ✔": ["Verified ✔", "ਜਾਂਚਿਆ ਹੋਇਆ ✔"], "जाँचा हुआ": ["Verified", "ਜਾਂਚਿਆ ਹੋਇਆ"], "जाँच में": ["Under review", "ਜਾਂਚ ਵਿੱਚ"],
     "ऐप अपडेट जाँचें": ["Check for app update", "ਐਪ ਅੱਪਡੇਟ ਜਾਂਚੋ"], "रीफ़्रेश ›": ["Refresh ›", "ਰੀਫ਼੍ਰੈਸ਼ ›"],
     "इस फ़ोन का सेव डेटा हटाएं": ["Remove saved data on this phone", "ਇਸ ਫ਼ੋਨ ਦਾ ਸੇਵ ਡੇਟਾ ਹਟਾਓ"], "हाँ, इस फ़ोन का डेटा हटाएं": ["Yes, remove data on this phone", "ਹਾਂ, ਇਸ ਫ਼ੋਨ ਦਾ ਡੇਟਾ ਹਟਾਓ"], "पक्का?": ["Sure?", "ਪੱਕਾ?"],
-    "सपोर्ट से बात करें": ["Talk to support", "ਸਪੋਰਟ ਨਾਲ ਗੱਲ ਕਰੋ"], "सपोर्ट का नंबर जल्द यहाँ जुड़ेगा।": ["The support number will be added here soon.", "ਸਪੋਰਟ ਦਾ ਨੰਬਰ ਜਲਦੀ ਇੱਥੇ ਜੁੜੇਗਾ।"], "WhatsApp पर लिखें": ["Message on WhatsApp", "WhatsApp 'ਤੇ ਲਿਖੋ"],
+    "सपोर्ट से बात करें": ["Talk to support", "ਸਪੋਰਟ ਨਾਲ ਗੱਲ ਕਰੋ"], "कॉल करें": ["Call", "ਕਾਲ ਕਰੋ"], "सपोर्ट का नंबर जल्द यहाँ जुड़ेगा।": ["The support number will be added here soon.", "ਸਪੋਰਟ ਦਾ ਨੰਬਰ ਜਲਦੀ ਇੱਥੇ ਜੁੜੇਗਾ।"], "WhatsApp पर लिखें": ["Message on WhatsApp", "WhatsApp 'ਤੇ ਲਿਖੋ"],
     "यह टेस्ट वर्ज़न है। नियम और रेट अंतिम नहीं हैं, और असली पता या ID यहाँ न डालें।": ["This is a test version. Rules and rates are not final, and do not enter a real address or ID here.", "ਇਹ ਟੈਸਟ ਵਰਜਨ ਹੈ। ਨਿਯਮ ਅਤੇ ਰੇਟ ਅੰਤਿਮ ਨਹੀਂ ਹਨ, ਅਤੇ ਅਸਲੀ ਪਤਾ ਜਾਂ ID ਇੱਥੇ ਨਾ ਪਾਓ।"],
     "बुकिंग कैसे करें?": ["How to book?", "ਬੁਕਿੰਗ ਕਿਵੇਂ ਕਰੀਏ?"],
     "होम पर काम चुनें, कितना काम है और पता लिखें, फिर बुकिंग करें। कारीगर आपका काम लेगा और विज़िट पर आएगा।": ["Pick a service on Home, enter how much work and the address, then book. A craftsman will take the job and visit.", "ਹੋਮ 'ਤੇ ਕੰਮ ਚੁਣੋ, ਕਿੰਨਾ ਕੰਮ ਹੈ ਅਤੇ ਪਤਾ ਲਿਖੋ, ਫਿਰ ਬੁਕਿੰਗ ਕਰੋ। ਕਾਰੀਗਰ ਤੁਹਾਡਾ ਕੰਮ ਲਵੇਗਾ ਅਤੇ ਵਿਜ਼ਿਟ 'ਤੇ ਆਵੇਗਾ।"],
@@ -610,7 +610,7 @@
     });
   }
   var SUPPORT_PHONE = ""; /* यहाँ सपोर्ट का 10 अंक का नंबर लिखें, जैसे "9876543210" */
-  var APP_VERSION = "1.6 टेस्ट";
+  var APP_VERSION = "1.7 टेस्ट";
   var SKILLS = [["plumbing","प्लंबर"],["tile","टाइल फिटिंग"],["paint","पेंटर"],["brick","ईंट की चिनाई"],["carpenter","बढ़ई"],["pop","पीओपी वर्क"],["glass","काँच फिटिंग"],["electrician","इलेक्ट्रीशियन"],["labour","मज़दूर"]];
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -794,7 +794,7 @@
       ["कारीगर कैसे बनें?", "प्रोफ़ाइल में कारीगर बनें दबाकर फ़ॉर्म भरें। हम फ़ोन पर बात करके आईडी देखेंगे, फिर आपको काम दिखेगा।"]
     ];
     var h = "<h2>मदद और सवाल</h2>" + faq.map(function (f) { return '<details class="faq"><summary>' + esc(f[0]) + "</summary><p>" + esc(f[1]) + "</p></details>"; }).join("");
-    h += '<div class="card"><h2>सपोर्ट से बात करें</h2>' + (SUPPORT_PHONE ? '<div class="kv"><span>फ़ोन</span><b>' + esc(SUPPORT_PHONE) + '</b></div><a class="btn" style="text-align:center;text-decoration:none" href="https://wa.me/91' + esc(SUPPORT_PHONE) + '" target="_blank" rel="noopener">WhatsApp पर लिखें</a>' : '<p class="muted">सपोर्ट का नंबर जल्द यहाँ जुड़ेगा।</p>') + "</div>";
+    h += '<div class="card"><h2>सपोर्ट से बात करें</h2>' + (SUPPORT_PHONE ? '<div class="kv"><span>फ़ोन</span><b>' + esc(SUPPORT_PHONE) + '</b></div><a class="btn ghost" style="text-align:center;text-decoration:none" href="tel:+91'+esc(SUPPORT_PHONE)+'">📞 कॉल करें</a><a class="btn" style="text-align:center;text-decoration:none" href="https://wa.me/91' + esc(SUPPORT_PHONE) + '" target="_blank" rel="noopener">WhatsApp पर लिखें</a>' : '<p class="muted">सपोर्ट का नंबर जल्द यहाँ जुड़ेगा।</p>') + "</div>";
     h += '<div class="note">यह टेस्ट वर्ज़न है। नियम और रेट अंतिम नहीं हैं, और असली पता या ID यहाँ न डालें।</div>';
     return h;
   }
