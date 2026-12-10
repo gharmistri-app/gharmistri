@@ -205,6 +205,24 @@
   .rcard .en { font-size:.9rem; } .rcard .hi { font-size:.76rem; color:var(--muted); font-weight:600; }
   .rcard small { font-size:.72rem; color:var(--muted); line-height:1.25; }
   .rcard .chev { font-size:1.5rem; color:#ff7a2f; font-weight:700; flex:none; }
+  /* रेफ़रेंस जैसा कॉम्पैक्ट लुक */
+  .segn { gap:3px; padding:3px; border-radius:12px; } .segn button { font-size:11.5px; padding:8px 2px; border-radius:9px; }
+  .sech { margin:4px 0 0; gap:6px; } .sech h2 { font-size:15px; } .tagp { font-size:9.5px; padding:3px 8px; }
+  .cgrid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .cgrid > .cc:last-child:nth-child(odd) { grid-column:1 / -1; }
+  .cc { text-align:left; display:flex; flex-direction:column; gap:7px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:9px; font:inherit; color:var(--fg); box-shadow:0 1px 4px rgba(24,36,64,.05); min-width:0; }
+  .cch { display:flex; align-items:center; gap:8px; min-width:0; }
+  .cch img { width:34px; height:34px; border-radius:9px; object-fit:cover; flex:none; }
+  .cch > div { min-width:0; }
+  .cc .en, .wc .en { font-size:12.5px; font-weight:700; } .cc .hi, .wc .hi { font-size:10.5px; color:var(--muted); font-weight:600; }
+  .cc small, .wc small { display:block; font-size:10px; color:var(--muted); line-height:1.25; margin-top:1px; }
+  .ct { font-size:9.5px; font-weight:700; color:#c2410c; background:#fff1e6; border-radius:5px; padding:4px 6px; align-self:flex-start; max-width:100%; }
+  .ct.g { color:#15703a; background:#e7f8ee; }
+  .wc { background:#fff; border:1px solid var(--line); border-radius:12px; padding:9px; display:flex; flex-direction:column; gap:8px; box-shadow:0 1px 4px rgba(24,36,64,.05); }
+  .wr { display:grid; grid-template-columns:1fr 1fr auto; gap:6px; align-items:stretch; }
+  .wc .rb { background:#f3f5fa; border:1px solid var(--line); border-radius:8px; padding:5px 7px; font-size:9.5px; color:var(--muted); }
+  .wc .rb b { display:block; font-size:12.5px; color:var(--fg); } .wc .rb i { font-size:9.5px; font-weight:500; color:var(--muted); font-style:normal; }
+  .wc .bk { border:0; background:#f97316; color:#fff; font-weight:700; font-size:11px; border-radius:8px; padding:0 10px; }
 </style>
 </head>
 <body>
@@ -484,7 +502,7 @@
     });
   }
   var SUPPORT_PHONE = ""; /* यहाँ सपोर्ट का 10 अंक का नंबर लिखें, जैसे "9876543210" */
-  var APP_VERSION = "0.9.3 टेस्ट";
+  var APP_VERSION = "0.9.4 टेस्ट";
   var SKILLS = [["plumbing","प्लंबर"],["tile","टाइल फिटिंग"],["paint","पेंटर"],["brick","ईंट की चिनाई"],["carpenter","बढ़ई"],["pop","पीओपी वर्क"],["glass","काँच फिटिंग"],["electrician","इलेक्ट्रीशियन"],["labour","मज़दूर"]];
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -696,17 +714,21 @@
   function subHead(title, back) { return '<div class="subh"><button data-a="nav" data-v="' + (back || "home") + '" aria-label="वापस">‹</button><b>' + title + "</b></div>"; }
   function toastBar() { return S.toast ? '<div class="toast" role="status">' + esc(S.toast) + "</div>" : ""; }
   function homeView() {
-    var d = dd();
-    var tab = S.tab || "inst";
-    var seg = '<div class="segn">' + [["inst", "⚡ इंस्टेंट"], ["day", "दिहाड़ी"], ["theka", "ठेका"]].map(function (t) { return '<button data-a="tab" data-v="' + t[0] + '" aria-pressed="' + (tab === t[0]) + '">' + t[1] + "</button>"; }).join("") + "</div>";
-    var inst = '<div class="sech" id="sec-inst"><h2>इंस्टेंट सर्विस</h2><span class="tagp">रेट विज़िट के बाद</span></div><div class="rlist">' + SERVICES.map(function (x) {
-      return '<button class="rcard" data-a="goinst" data-v="' + x.id + '">' + thumb(x.id) + '<div class="mid"><div>' + bil(x.en, x.hi) + "</div><small>" + esc(INST[x.id] || "") + '</small><span class="fee">रेट विज़िट के बाद · ₹' + FEE_INST + ' बुकिंग फ़ीस</span></div><span class="chev">›</span></button>';
+    var d = dd(), tab = S.tab || "inst";
+    var seg = '<div class="segn">' + [["inst", "⚡ इंस्टेंट"], ["day", "👷 दिहाड़ी"], ["theka", "🏗️ ठेका"]].map(function (t) { return '<button data-a="tab" data-v="' + t[0] + '" aria-pressed="' + (tab === t[0]) + '">' + t[1] + "</button>"; }).join("") + "</div>";
+    function cc(act, id, svcid, en, hi, sub, tag, green) {
+      return '<button class="cc" data-a="' + act + '" data-v="' + id + '"><div class="cch">' + thumb(svcid) + "<div><div>" + bil(en, hi) + "</div><small>" + esc(sub) + '</small></div></div><span class="ct' + (green ? " g" : "") + '">' + tag + "</span></button>";
+    }
+    var inst = '<div class="sech" id="sec-inst"><h2>इंस्टेंट सर्विस</h2><span class="tagp">रेट विज़िट के बाद</span></div><div class="cgrid">' + SERVICES.map(function (x) {
+      return cc("goinst", x.id, x.id, x.en, x.hi, INST[x.id] || "", "रेट विज़िट के बाद · ₹" + FEE_INST + " बुकिंग फ़ीस");
     }).join("") + "</div>";
-    var day = '<div class="sech" id="sec-day"><h2>दिहाड़ी कारीगर</h2><span class="tagp b">8 घंटे की शिफ़्ट</span></div><div class="hs">' + TEAMS.map(function (t) {
-      return '<div class="tcard"><div class="t">' + thumb(t.svc) + "<div>" + bil(t.en, t.hi) + "<br><small class=\"muted\">" + esc(t.sub) + '</small></div></div><div class="rates"><div class="rb">' + esc(t.l1) + "<b>" + inr(t.r1) + "/दिन</b></div>" + (t.r2 ? '<div class="rb">' + esc(t.l2) + "<b>" + inr(t.r2) + "/दिन</b></div>" : "") + '</div><button class="btn" data-a="goday" data-v="' + t.id + '">बुक करें →</button></div>';
+    var day = '<div class="sech" id="sec-day"><h2>दिहाड़ी कारीगर</h2><span class="tagp b">8 घंटे की शिफ़्ट</span></div>' + TEAMS.filter(function (t) { return t.r2; }).map(function (t) {
+      return '<div class="wc"><div class="cch">' + thumb(t.svc) + "<div><div>" + bil(t.en, t.hi) + "</div><small>" + esc(t.sub) + '</small></div></div><div class="wr"><div class="rb">' + esc(t.l1) + "<b>" + inr(t.r1) + " <i>/दिन</i></b></div><div class=\"rb\">" + esc(t.l2) + "<b>" + inr(t.r2) + ' <i>/दिन</i></b></div><button class="bk" data-a="goday" data-v="' + t.id + '">बुक करें →</button></div></div>';
+    }).join("") + '<div class="cgrid">' + TEAMS.filter(function (t) { return !t.r2; }).map(function (t) {
+      return cc("goday", t.id, t.svc, t.en, t.hi, t.sub, inr(t.r1) + " / दिन", true);
     }).join("") + "</div>";
-    var th = '<div class="sech" id="sec-theka"><h2>ठेका</h2><span class="tagp">मुफ़्त साइट सर्वे</span></div><div class="rlist">' + THK.map(function (t) {
-      return '<button class="rcard" data-a="gotheka" data-v="' + t.id + '">' + thumb(t.svc) + '<div class="mid"><div>' + bil(t.en, t.hi) + "</div><small>" + esc(t.sub) + '</small><span class="fee" style="background:#e7f8ee;color:#15703a">सिर्फ़ मज़दूरी ₹' + t.lab[0] + "–" + t.lab[1] + '/वर्ग फुट</span></div><span class="chev">›</span></button>';
+    var th = '<div class="sech" id="sec-theka"><h2>ठेका</h2><span class="tagp">मुफ़्त साइट सर्वे</span></div><div class="cgrid">' + THK.map(function (t) {
+      return cc("gotheka", t.id, t.svc, t.en, t.hi, t.sub, "सिर्फ़ मज़दूरी ₹" + t.lab[0] + "–" + t.lab[1] + "/वर्ग फुट", true);
     }).join("") + "</div>";
     return seg + toastBar() + (tab === "day" ? day : tab === "theka" ? th : inst);
   }
