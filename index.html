@@ -152,7 +152,7 @@
   .hello b { color:#fff; display:block; font-size:.95rem; }
   .segn { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; background:#e9edf5; padding:4px; border-radius:14px; position:sticky; top:6px; z-index:5; }
   .segn button { border:0; background:transparent; padding:9px 2px; border-radius:11px; font-weight:700; font-size:.88rem; color:var(--muted); }
-  .segn button:first-child { background:#0f1b33; color:#fff; }
+  .segn button[aria-pressed="true"] { background:#0f1b33; color:#fff; }
   .sech { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:6px 0 2px; scroll-margin-top:60px; }
   .sech h2 { font-size:1.15rem; }
   .tagp { font-size:.72rem; font-weight:700; padding:3px 9px; border-radius:99px; background:#ffe9d9; color:#c2410c; }
@@ -475,7 +475,7 @@
     });
   }
   var SUPPORT_PHONE = ""; /* यहाँ सपोर्ट का 10 अंक का नंबर लिखें, जैसे "9876543210" */
-  var APP_VERSION = "0.9.1 टेस्ट";
+  var APP_VERSION = "0.9.2 टेस्ट";
   var SKILLS = [["plumbing","प्लंबर"],["tile","टाइल फिटिंग"],["paint","पेंटर"],["brick","ईंट की चिनाई"],["carpenter","बढ़ई"],["pop","पीओपी वर्क"],["glass","काँच फिटिंग"],["electrician","इलेक्ट्रीशियन"],["labour","मज़दूर"]];
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -688,7 +688,8 @@
   function toastBar() { return S.toast ? '<div class="toast" role="status">' + esc(S.toast) + "</div>" : ""; }
   function homeView() {
     var d = dd();
-    var seg = '<div class="segn"><button data-a="jump" data-v="sec-inst">⚡ इंस्टेंट</button><button data-a="jump" data-v="sec-day">दिहाड़ी</button><button data-a="jump" data-v="sec-theka">ठेका</button></div>';
+    var tab = S.tab || "inst";
+    var seg = '<div class="segn">' + [["inst", "⚡ इंस्टेंट"], ["day", "दिहाड़ी"], ["theka", "ठेका"]].map(function (t) { return '<button data-a="tab" data-v="' + t[0] + '" aria-pressed="' + (tab === t[0]) + '">' + t[1] + "</button>"; }).join("") + "</div>";
     var inst = '<div class="sech" id="sec-inst"><h2>इंस्टेंट सर्विस</h2><span class="tagp">रेट विज़िट के बाद</span></div><div class="grid2">' + ["plumbing", "electrician", "carpenter", "glass"].map(function (id) {
       var x = svc(id); return '<button class="icard" data-a="goinst" data-v="' + id + '"><div class="t">' + thumb(id) + "<div>" + bil(x.en, x.hi) + "</div></div><small>" + esc(INST[id]) + '</small><span class="fee">रेट विज़िट के बाद · ₹' + FEE_INST + " बुकिंग फ़ीस</span></button>";
     }).join("") + "</div>";
@@ -698,7 +699,7 @@
     var th = '<div class="sech" id="sec-theka"><h2>ठेका</h2><span class="tagp">मुफ़्त साइट सर्वे</span></div><div class="grid2">' + THK.map(function (t) {
       return '<button class="icard" data-a="gotheka" data-v="' + t.id + '"><div class="t">' + thumb(t.svc) + "<div>" + bil(t.en, t.hi) + "</div></div><small>" + esc(t.sub) + '</small><span class="fee" style="background:#e7f8ee;color:#15703a">सिर्फ़ मज़दूरी ₹' + t.lab[0] + "–" + t.lab[1] + "/वर्ग फुट</span></button>";
     }).join("") + "</div>";
-    return seg + toastBar() + inst + day + th;
+    return seg + toastBar() + (tab === "day" ? day : tab === "theka" ? th : inst);
   }
   function instView() {
     var d = dd(), x = svc(d.svc || "plumbing");
@@ -842,6 +843,7 @@
     },
     svc: function (el) { var d = S.draft || (S.draft = newDraft()); d.service = el.dataset.v; d.qty = svc(el.dataset.v).dq; },
     lang: function (el) { try { localStorage.setItem("gm_lang", el.dataset.v); } catch (e) {} location.reload(); return false; },
+    tab: function (el) { S.tab = el.dataset.v; window.scrollTo(0, 0); },
     jump: function (el) { var e = document.getElementById(el.dataset.v); if (e) e.scrollIntoView({ behavior: "smooth", block: "start" }); return false; },
     goinst: function (el) { var d = dd(); d.svc = el.dataset.v; d.detail = ""; S.view = "inst"; window.scrollTo(0, 0); },
     goday: function (el) { var d = dd(); d.team = el.dataset.v; S.view = "day"; window.scrollTo(0, 0); },
