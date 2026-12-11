@@ -675,7 +675,7 @@
   }
   var ADMIN_PIN = "2468"; /* एडमिन का PIN — बदलने के लिए यहाँ नया PIN लिखें */
   var SUPPORT_PHONE = ""; /* यहाँ सपोर्ट का 10 अंक का नंबर लिखें, जैसे "9876543210" */
-  var APP_VERSION = "3.0 टेस्ट";
+  var APP_VERSION = "3.1 टेस्ट";
   var SKILLS = [["plumbing","प्लंबर"],["tile","टाइल फिटिंग"],["paint","पेंटर"],["brick","ईंट की चिनाई"],["carpenter","बढ़ई"],["pop","पीओपी वर्क"],["glass","काँच फिटिंग"],["electrician","इलेक्ट्रीशियन"],["labour","मज़दूर"]];
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -1172,7 +1172,7 @@
     if (!S.workersOk) return '<div class="card muted">कारीगरों की सूची नहीं आ पाई। इंटरनेट देखें।</div>';
     var grp = function (st) { return W.filter(function (w) { return wState(w) === st; }); };
     var sec = function (title, arr) { return arr.length ? "<h2>" + title + " (" + arr.length + ")</h2>" + arr.map(aWkCard).join("") : ""; };
-    var sql = S.showsql ? '<div class="card"><h2>Supabase में ये SQL चलाएं</h2><p class="muted">SQL Editor खोलकर नीचे की लाइन paste करें और Run दबाएं। ध्यान दें: इससे हर कोई कारीगर का स्टेटस बदल सकता है, इसलिए असली लॉन्च से पहले इसे हटाना होगा।</p><pre style="white-space:pre-wrap;word-break:break-all;font-size:.78rem">' + esc(SQL_ADMIN) + "</pre></div>" : "";
+    var sql = S.showsql ? '<div class="card"><h2>Supabase में ये SQL चलाएं</h2><p class="muted">SQL Editor खोलकर नीचे की लाइन paste करें और Run दबाएं। ध्यान दें: इससे हर कोई कारीगर का स्टेटस बदल सकता है, इसलिए असली लॉन्च से पहले इसे हटाना होगा।</p><pre style="white-space:pre-wrap;word-break:break-all;font-size:.78rem">' + esc(SQL_ADMIN) + "</pre>" + (S.aerr ? '<p style="color:#c0392b;font-weight:600;word-break:break-word">' + esc(S.aerr) + "</p>" : "") + "</div>" : "";
     return (W.length ? "" : '<div class="card muted">अभी कोई कारीगर आवेदन नहीं।</div>') + sql + sec("जाँच बाकी", grp("p")) + sec("जाँचे हुए", grp("v")) + sec("बंद", grp("x"));
   }
 
@@ -1307,10 +1307,13 @@
     aworker: async function (el) {
       S.error = "";
       try {
-        var r = await fetch(API.replace(/bookings$/, "workers") + "?phone=eq." + encodeURIComponent(el.dataset.p), { method: "PATCH", headers: Object.assign({ Prefer: "return=representation" }, H), body: JSON.stringify({ status: el.dataset.v }) });
+        S.aerr = "";
+        var wk = (S.aworkers || []).filter(function (x) { return String(x.phone) === String(el.dataset.p); })[0];
+        var flt = wk && wk.id != null ? "?id=eq." + encodeURIComponent(wk.id) : "?phone=eq." + encodeURIComponent(el.dataset.p);
+        var r = await fetch(API.replace(/bookings$/, "workers") + flt, { method: "PATCH", headers: Object.assign({ Prefer: "return=representation" }, H), body: JSON.stringify({ status: el.dataset.v }) });
         var txt = await r.text(), rows = []; try { rows = r.ok ? JSON.parse(txt || "[]") : []; } catch (x) {}
-        if (!r.ok) { S.error = "Error " + r.status + ": " + txt.slice(0, 160); S.showsql = true; }
-        else if (!rows.length) { S.error = "बदलाव सेव नहीं हुआ (0 row)। Supabase में अनुमति (SQL) चाहिए।"; S.showsql = true; }
+        if (!r.ok) { S.aerr = "Error " + r.status + ": " + txt.slice(0, 200); S.error = S.aerr; S.showsql = true; }
+        else if (!rows.length) { S.aerr = "0 row बदली (RLS ने रोका)"; S.error = "बदलाव सेव नहीं हुआ (0 row)। Supabase में अनुमति (SQL) चाहिए।"; S.showsql = true; }
       } catch (e) { S.error = "सेव नहीं हुआ: " + e.message; }
       await refresh(); return false;
     },
