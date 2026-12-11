@@ -329,6 +329,16 @@
   body.sub .subh { background:transparent; color:#0f1b33; box-shadow:none; border-radius:0; margin:-16px -16px 0; padding:calc(10px + env(safe-area-inset-top, 0px)) 16px 8px; backdrop-filter:none; }
   body.sub .subh button { background:#fff; color:#0f1b33; border:1px solid rgba(15,27,51,.08); box-shadow:0 3px 10px rgba(15,27,51,.08); width:36px; height:36px; font-weight:500; }
   .subh b { color:#0f1b33; }
+  .vb { display:inline-block; font-size:.68rem; font-weight:500; padding:1px 8px; border-radius:99px; background:rgba(34,197,94,.15); color:#15803d; vertical-align:1px; }
+  .rt { display:inline-block; font-size:.72rem; font-weight:600; color:#b45309; margin-left:4px; }
+  .stars { display:flex; gap:6px; }
+  .stars button { border:0; background:transparent; font-size:1.9rem; line-height:1; color:#f59e0b; padding:2px; }
+  .stars.on { color:#f59e0b; font-size:1.6rem; letter-spacing:2px; }
+  .stars.sm { font-size:1.1rem; }
+  a.btn { display:block; text-align:center; text-decoration:none; padding:12px 14px; border-radius:13px; font-size:.95rem; font-weight:600; color:#1b0d03; background:linear-gradient(135deg,#ff9448,#ff6a1f); }
+  a.btn.ghost { background:var(--card2); color:var(--fg); }
+  a.btn.dark { background:#0f1b33; color:#fff; }
+  .btn.dark { background:#0f1b33; color:#fff; box-shadow:0 4px 14px rgba(15,27,51,.25); }
 </style>
 </head>
 <body>
@@ -531,7 +541,7 @@
     "जाँचा हुआ ✔": ["Verified ✔", "ਜਾਂਚਿਆ ਹੋਇਆ ✔"], "जाँचा हुआ": ["Verified", "ਜਾਂਚਿਆ ਹੋਇਆ"], "जाँच में": ["Under review", "ਜਾਂਚ ਵਿੱਚ"],
     "ऐप अपडेट जाँचें": ["Check for app update", "ਐਪ ਅੱਪਡੇਟ ਜਾਂਚੋ"], "रीफ़्रेश ›": ["Refresh ›", "ਰੀਫ਼੍ਰੈਸ਼ ›"],
     "इस फ़ोन का सेव डेटा हटाएं": ["Remove saved data on this phone", "ਇਸ ਫ਼ੋਨ ਦਾ ਸੇਵ ਡੇਟਾ ਹਟਾਓ"], "हाँ, इस फ़ोन का डेटा हटाएं": ["Yes, remove data on this phone", "ਹਾਂ, ਇਸ ਫ਼ੋਨ ਦਾ ਡੇਟਾ ਹਟਾਓ"], "पक्का?": ["Sure?", "ਪੱਕਾ?"],
-    "सपोर्ट से बात करें": ["Talk to support", "ਸਪੋਰਟ ਨਾਲ ਗੱਲ ਕਰੋ"], "कॉल करें": ["Call", "ਕਾਲ ਕਰੋ"], "सपोर्ट का नंबर जल्द यहाँ जुड़ेगा।": ["The support number will be added here soon.", "ਸਪੋਰਟ ਦਾ ਨੰਬਰ ਜਲਦੀ ਇੱਥੇ ਜੁੜੇਗਾ।"], "WhatsApp पर लिखें": ["Message on WhatsApp", "WhatsApp 'ਤੇ ਲਿਖੋ"],
+    "सपोर्ट से बात करें": ["Talk to support", "ਸਪੋਰਟ ਨਾਲ ਗੱਲ ਕਰੋ"], "कॉल करें": ["Call", "ਕਾਲ ਕਰੋ"], "काम कैसा रहा?": ["How was the work?", "ਕੰਮ ਕਿਹੋ ਜਿਹਾ ਰਿਹਾ?"], "आपकी रेटिंग": ["Your rating", "ਤੁਹਾਡੀ ਰੇਟਿੰਗ"], "धन्यवाद!": ["Thank you!", "ਧੰਨਵਾਦ!"], "⭐ रेटिंग दें": ["⭐ Give rating", "⭐ ਰੇਟਿੰਗ ਦਿਓ"], "✔ जाँचा हुआ": ["✔ Verified", "✔ ਜਾਂਚਿਆ ਹੋਇਆ"], "सपोर्ट का नंबर जल्द यहाँ जुड़ेगा।": ["The support number will be added here soon.", "ਸਪੋਰਟ ਦਾ ਨੰਬਰ ਜਲਦੀ ਇੱਥੇ ਜੁੜੇਗਾ।"], "WhatsApp पर लिखें": ["Message on WhatsApp", "WhatsApp 'ਤੇ ਲਿਖੋ"],
     "यह टेस्ट वर्ज़न है। नियम और रेट अंतिम नहीं हैं, और असली पता या ID यहाँ न डालें।": ["This is a test version. Rules and rates are not final, and do not enter a real address or ID here.", "ਇਹ ਟੈਸਟ ਵਰਜਨ ਹੈ। ਨਿਯਮ ਅਤੇ ਰੇਟ ਅੰਤਿਮ ਨਹੀਂ ਹਨ, ਅਤੇ ਅਸਲੀ ਪਤਾ ਜਾਂ ID ਇੱਥੇ ਨਾ ਪਾਓ।"],
     "बुकिंग कैसे करें?": ["How to book?", "ਬੁਕਿੰਗ ਕਿਵੇਂ ਕਰੀਏ?"],
     "होम पर काम चुनें, कितना काम है और पता लिखें, फिर बुकिंग करें। कारीगर आपका काम लेगा और विज़िट पर आएगा।": ["Pick a service on Home, enter how much work and the address, then book. A craftsman will take the job and visit.", "ਹੋਮ 'ਤੇ ਕੰਮ ਚੁਣੋ, ਕਿੰਨਾ ਕੰਮ ਹੈ ਅਤੇ ਪਤਾ ਲਿਖੋ, ਫਿਰ ਬੁਕਿੰਗ ਕਰੋ। ਕਾਰੀਗਰ ਤੁਹਾਡਾ ਕੰਮ ਲਵੇਗਾ ਅਤੇ ਵਿਜ਼ਿਟ 'ਤੇ ਆਵੇਗਾ।"],
@@ -610,7 +620,7 @@
     });
   }
   var SUPPORT_PHONE = ""; /* यहाँ सपोर्ट का 10 अंक का नंबर लिखें, जैसे "9876543210" */
-  var APP_VERSION = "1.7 टेस्ट";
+  var APP_VERSION = "1.8 टेस्ट";
   var SKILLS = [["plumbing","प्लंबर"],["tile","टाइल फिटिंग"],["paint","पेंटर"],["brick","ईंट की चिनाई"],["carpenter","बढ़ई"],["pop","पीओपी वर्क"],["glass","काँच फिटिंग"],["electrician","इलेक्ट्रीशियन"],["labour","मज़दूर"]];
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -886,11 +896,11 @@
   function doneView() {
     var b = S.bookings.filter(function (x) { return String(x.id) === String(S.sel); })[0];
     if (!b) return subHead("बुकिंग", "bookings") + '<div class="card muted">बुकिंग नहीं मिली।</div>';
-    var w = b.worker_name ? "<b>" + esc(b.worker_name) + '</b><div class="muted">' + esc(b.worker_phone || "") + "</div>" : '<div class="muted">कारीगर की तलाश जारी है…</div>';
+    var w = b.worker_name ? "<div><b>" + esc(b.worker_name) + "</b>" + wBadge(b.worker_phone) + '</div><div class="muted">' + esc(b.worker_phone || "") + "</div>" : '<div class="muted">कारीगर की तलाश जारी है…</div>';
     var call = b.worker_phone ? '<a class="btn dark" href="tel:' + esc(b.worker_phone) + '">📞 टीम को कॉल करें</a>' : '<button class="btn ghost" disabled>📞 टीम को कॉल करें</button>';
     return subHead(b.status === "cancelled" ? "बुकिंग रद्द" : "बुकिंग कन्फ़र्म ✔", "bookings") + '<div class="okbar">बुकिंग ID: #GM-' + esc(String(b.id).slice(-5).toUpperCase()) + "</div>" +
       (S.fresh === b.id ? confetti() : "") + '<div class="bigotp">स्टार्ट OTP<b>' + String(b.otp).split("").map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + '</b><div class="muted">कारीगर के पहुँचने पर ही यह OTP बताएं</div></div>' +
-      '<div class="card"><h2>असाइन की गई टीम</h2>' + w + "</div>" +
+      '<div class="card"><h2>असाइन की गई टीम</h2>' + w + "</div>" + rateBox(b) +
       '<div class="card"><h2>काम का विवरण</h2><div>' + esc(b.detail || "") + '</div><div class="muted">' + esc(b.address || "") + "</div></div>" +
       '<div class="card"><h2>खर्च का सार</h2><div class="kv"><span>अनुमानित खर्च</span><b>' + esc(b.est || "") + "</b></div>" + (b.quote ? '<div class="kv"><span>कारीगर का कोटेशन</span><b>' + inr(b.quote) + "</b></div>" : "") + '<div class="muted">भुगतान अभी सिर्फ़ कैश है।</div></div>' + call + '<button class="btn ghost" data-a="nav" data-v="bookings">मेरी बुकिंग पर जाएं</button>';
   }
@@ -940,13 +950,30 @@
     return '<div class="row"><div class="row" style="justify-content:flex-start;flex-wrap:nowrap">' + (PHOTOS[s.id] ? '<img class="thumb" alt="" src="' + PHOTOS[s.id] + '">' : "") + '<span>' + nm(s) + '</span></div><span class="pill ' + st[1] + '">' + esc(st[0]) + "</span></div>" + stepper(b.status) +
       "<div>" + esc(b.detail || "") + '</div><div class="muted">' + esc(b.address || "") + (b.qty && !s.fixed ? " · " + b.qty + " " + esc(s.unit) : "") + " · " + esc((QUALITY[b.quality || 0] || QUALITY[0]).hi) + "</div>";
   }
+  function wInfo(phone) {
+    var ver = S.workers.some(function (x) { return x.phone === phone && x.status === "verified"; });
+    var rs = S.bookings.filter(function (x) { return x.worker_phone === phone && Number(x.rating) > 0; });
+    var avg = rs.length ? rs.reduce(function (a, x) { return a + Number(x.rating); }, 0) / rs.length : 0;
+    return { ver: ver, n: rs.length, avg: avg };
+  }
+  function wBadge(phone) {
+    if (!phone) return "";
+    var i = wInfo(phone);
+    return (i.ver ? ' <span class="vb">✔ जाँचा हुआ</span>' : "") + (i.n ? ' <span class="rt">★ ' + (Math.round(i.avg * 10) / 10) + " (" + i.n + ")</span>" : "");
+  }
+  function stars(n) { var h = ""; for (var i = 1; i <= 5; i++) h += i <= n ? "★" : "☆"; return h; }
+  function rateBox(b) {
+    if (b.status !== "done" || !b.worker_phone || !("rating" in b)) return "";
+    if (Number(b.rating) > 0) return '<div class="card"><h2>आपकी रेटिंग</h2><div class="stars on">' + stars(Number(b.rating)) + '</div><div class="muted">धन्यवाद!</div></div>';
+    return '<div class="card"><h2>काम कैसा रहा?</h2><div class="stars">' + [1, 2, 3, 4, 5].map(function (n) { return '<button data-a="rate" data-id="' + esc(b.id) + '" data-v="' + n + '" aria-label="' + n + '">☆</button>'; }).join("") + "</div></div>";
+  }
   function custCard(b) {
     var x = "";
     if (b.status === "requested") x = '<div class="est">अनुमानित खर्च ' + esc(b.est || "") + '</div><button class="btn ghost sm" data-a="cancel" data-id="' + esc(b.id) + '">रद्द करें</button>';
-    if (b.status === "accepted") x = "<div>" + esc(b.worker_name) + ' आ रहे हैं।</div><div class="muted">कारीगर के पहुँचने पर यह OTP बताएं</div><div class="otp">' + esc(b.otp) + "</div>";
+    if (b.status === "accepted") x = "<div>" + esc(b.worker_name) + wBadge(b.worker_phone) + ' आ रहे हैं।</div><div class="muted">कारीगर के पहुँचने पर यह OTP बताएं</div><div class="otp">' + esc(b.otp) + "</div>";
     if (b.status === "quoted") x = '<div class="est">' + esc(b.worker_name) + " का कोटेशन <b>" + inr(b.quote) + '</b></div><div class="row"><button class="btn ok" data-a="approve" data-id="' + esc(b.id) + '">मंज़ूर करें</button><button class="btn ghost" data-a="cancel" data-id="' + esc(b.id) + '">मना करें</button></div>';
     if (b.status === "approved") x = '<div class="muted">कोटेशन ' + inr(b.quote) + " मंज़ूर है। काम पूरा होने पर कैश दें।</div>";
-    if (b.status === "done") x = "<div>कुल कैश: <b>" + inr(b.quote) + "</b> · 30 दिन की वारंटी</div>";
+    if (b.status === "done") x = "<div>कुल कैश: <b>" + inr(b.quote) + "</b> · 30 दिन की वारंटी</div>" + (b.worker_name ? '<div class="muted">' + esc(b.worker_name) + wBadge(b.worker_phone) + "</div>" : "") + (("rating" in b && b.worker_phone) ? (Number(b.rating) > 0 ? '<div class="stars on sm">' + stars(Number(b.rating)) + "</div>" : '<button class="btn ghost sm" data-a="open" data-id="' + esc(b.id) + '">⭐ रेटिंग दें</button>') : "");
     return '<div class="card">' + head(b) + x + "</div>";
   }
 
@@ -1087,6 +1114,7 @@
     },
     cancel: async function (el) { await safe(function () { return patch(el.dataset.id, { status: "cancelled" }); }); return false; },
     approve: async function (el) { await safe(function () { return patch(el.dataset.id, { status: "approved" }); }); return false; },
+    rate: async function (el) { await safe(function () { return patch(el.dataset.id, { rating: Number(el.dataset.v) }); }); return false; },
     done: async function (el) { await safe(function () { return patch(el.dataset.id, { status: "done" }); }); return false; },
     accept: async function (el) {
       await safe(async function () {
