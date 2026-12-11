@@ -687,7 +687,7 @@
     });
   }
   var SUPPORT_PHONE = ""; /* यहाँ सपोर्ट का 10 अंक का नंबर लिखें, जैसे "9876543210" */
-  var APP_VERSION = "2.3 टेस्ट";
+  var APP_VERSION = "2.4 टेस्ट";
   var SKILLS = [["plumbing","प्लंबर"],["tile","टाइल फिटिंग"],["paint","पेंटर"],["brick","ईंट की चिनाई"],["carpenter","बढ़ई"],["pop","पीओपी वर्क"],["glass","काँच फिटिंग"],["electrician","इलेक्ट्रीशियन"],["labour","मज़दूर"]];
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -1013,10 +1013,17 @@
     return hero + (S.toast ? '<div class="toast" role="status">' + esc(S.toast) + "</div>" : "") + form + "<h2>मेरी बुकिंग</h2>" + list;
   }
 
+  function metaTail(b, s) {
+    var d = b.detail || "";
+    if (d.indexOf("[दिहाड़ी") === 0) return b.qty ? " · " + b.qty + " कारीगर" : "";
+    if (d.indexOf("[ठेका") === 0) return d.indexOf("रेट साइट विज़िट") >= 0 || !(b.qty > 1) ? "" : " · " + b.qty + " वर्ग फुट";
+    if (d.indexOf("[⚡") === 0) return "";
+    return (b.qty && !s.fixed ? " · " + b.qty + " " + esc(s.unit) : "") + " · " + esc((QUALITY[b.quality || 0] || QUALITY[0]).hi);
+  }
   function head(b) {
     var st = STATUS[b.status] || [b.status, ""], s = svc(b.service);
     return '<div class="row"><div class="row" style="justify-content:flex-start;flex-wrap:nowrap">' + (PHOTOS[s.id] ? '<img class="thumb" alt="" src="' + PHOTOS[s.id] + '">' : "") + '<span>' + nm(s) + '</span></div><span class="pill ' + st[1] + '">' + esc(st[0]) + "</span></div>" + stepper(b.status) +
-      "<div>" + esc(b.detail || "") + '</div><div class="muted">' + esc(b.address || "") + (b.qty && !s.fixed ? " · " + b.qty + " " + esc(s.unit) : "") + " · " + esc((QUALITY[b.quality || 0] || QUALITY[0]).hi) + "</div>";
+      "<div>" + esc(b.detail || "") + '</div><div class="muted">' + esc(b.address || "") + metaTail(b, s) + "</div>";
   }
   function themePref() { try { return localStorage.getItem("gm_theme") || "auto"; } catch (e) { return "auto"; } }
   function applyTheme() {
