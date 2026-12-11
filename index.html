@@ -388,6 +388,10 @@
   [data-theme="dark"] #drawer .scrim { background:rgba(0,0,0,.6); }
   .card a { color:#d9540b; text-decoration:none; font-weight:500; }
   [data-theme="dark"] .card a { color:#ff9a5a; }
+  /* ---- v3.0 सूचना ---- */
+  #notif { position:fixed; left:12px; right:12px; top:calc(10px + env(safe-area-inset-top, 0px)); z-index:60; background:#0f1b33; color:#fff; padding:12px 14px; border-radius:14px; font-size:.92rem; font-weight:500; box-shadow:0 10px 28px rgba(15,27,51,.35); border:1px solid rgba(255,255,255,.12); transform:translateY(-140%); opacity:0; transition:transform .35s ease, opacity .35s ease; pointer-events:none; }
+  #notif.on { transform:none; opacity:1; pointer-events:auto; }
+  [data-theme="dark"] #notif { background:#26324f; }
 </style>
 </head>
 <body>
@@ -396,6 +400,7 @@
   <div id="status"></div>
   <div id="app"></div>
 </div>
+<div id="notif" role="status" aria-live="polite"></div>
 <nav id="bnav" aria-label="मेन्यू"></nav>
 <div id="drawer"></div>
 
@@ -590,7 +595,7 @@
     "जाँचा हुआ ✔": ["Verified ✔", "ਜਾਂਚਿਆ ਹੋਇਆ ✔"], "जाँचा हुआ": ["Verified", "ਜਾਂਚਿਆ ਹੋਇਆ"], "जाँच में": ["Under review", "ਜਾਂਚ ਵਿੱਚ"],
     "ऐप अपडेट जाँचें": ["Check for app update", "ਐਪ ਅੱਪਡੇਟ ਜਾਂਚੋ"], "रीफ़्रेश ›": ["Refresh ›", "ਰੀਫ਼੍ਰੈਸ਼ ›"],
     "इस फ़ोन का सेव डेटा हटाएं": ["Remove saved data on this phone", "ਇਸ ਫ਼ੋਨ ਦਾ ਸੇਵ ਡੇਟਾ ਹਟਾਓ"], "हाँ, इस फ़ोन का डेटा हटाएं": ["Yes, remove data on this phone", "ਹਾਂ, ਇਸ ਫ਼ੋਨ ਦਾ ਡੇਟਾ ਹਟਾਓ"], "पक्का?": ["Sure?", "ਪੱਕਾ?"],
-    "सपोर्ट से बात करें": ["Talk to support", "ਸਪੋਰਟ ਨਾਲ ਗੱਲ ਕਰੋ"], "कॉल करें": ["Call", "ਕਾਲ ਕਰੋ"], "थीम": ["Theme", "ਥੀਮ"], "🛡️ एडमिन": ["🛡️ Admin", "🛡️ ਐਡਮਿਨ"], "🛡️ एडमिन लॉगिन": ["🛡️ Admin login", "🛡️ ਐਡਮਿਨ ਲੌਗਇਨ"], "एडमिन का PIN डालें।": ["Enter the admin PIN.", "ਐਡਮਿਨ ਦਾ PIN ਪਾਓ।"], "खोलें": ["Open", "ਖੋਲ੍ਹੋ"], "PIN सही नहीं है।": ["Wrong PIN.", "PIN ਸਹੀ ਨਹੀਂ ਹੈ।"], "🛡️ एडमिन पैनल": ["🛡️ Admin panel", "🛡️ ਐਡਮਿਨ ਪੈਨਲ"], "🔒 लॉक करें": ["🔒 Lock", "🔒 ਲਾਕ ਕਰੋ"], "📊 डैशबोर्ड": ["📊 Dashboard", "📊 ਡੈਸ਼ਬੋਰਡ"], "📋 बुकिंग": ["📋 Bookings", "📋 ਬੁਕਿੰਗ"], "🧑‍🔧 कारीगर": ["🧑‍🔧 Workers", "🧑‍🔧 ਕਾਰੀਗਰ"], "बुकिंग": ["Bookings", "ਬੁਕਿੰਗ"], "नई बुकिंग": ["New bookings", "ਨਵੀਂ ਬੁਕਿੰਗ"], "चालू": ["Active", "ਚਾਲੂ"], "पूरी": ["Done", "ਪੂਰੀ"], "आज की बुकिंग": ["Today's bookings", "ਅੱਜ ਦੀ ਬੁਕਿੰਗ"], "कुल कैश (पूरे काम)": ["Total cash (done jobs)", "ਕੁੱਲ ਕੈਸ਼ (ਪੂਰੇ ਕੰਮ)"], "कारीगर": ["Workers", "ਕਾਰੀਗਰ"], "जाँच बाकी": ["Pending check", "ਜਾਂਚ ਬਾਕੀ"], "जाँचे हुए": ["Verified", "ਜਾਂਚੇ ਹੋਏ"], "कुल कारीगर": ["Total workers", "ਕੁੱਲ ਕਾਰੀਗਰ"], "नई बुकिंग देखें (": ["See new bookings (", "ਨਵੀਂ ਬੁਕਿੰਗ ਦੇਖੋ ("], "नए कारीगर जाँचें (": ["Check new workers (", "ਨਵੇਂ ਕਾਰੀਗਰ ਜਾਂਚੋ ("], ") ›": [") ›", ") ›"], "डेटा आख़िरी 100 बुकिंग का है।": ["Data covers the latest 100 bookings.", "ਡਾਟਾ ਆਖ਼ਰੀ 100 ਬੁਕਿੰਗ ਦਾ ਹੈ।"], "बदलें": ["Change", "ਬਦਲੋ"], "असाइन करें": ["Assign", "ਅਸਾਈਨ ਕਰੋ"], "असाइन करने के लिए पहले कोई कारीगर \"जाँचा हुआ\" करें।": ["To assign, first mark a worker as verified.", "ਅਸਾਈਨ ਕਰਨ ਲਈ ਪਹਿਲਾਂ ਕੋਈ ਕਾਰੀਗਰ \"ਜਾਂਚਿਆ ਹੋਇਆ\" ਕਰੋ।"], "कारीगर: अभी तय नहीं": ["Worker: not assigned yet", "ਕਾਰੀਗਰ: ਹਾਲੇ ਤੈਅ ਨਹੀਂ"], "❌ बुकिंग रद्द करें": ["❌ Cancel booking", "❌ ਬੁਕਿੰਗ ਰੱਦ ਕਰੋ"], "सभी": ["All", "ਸਾਰੀਆਂ"], "नई": ["New", "ਨਵੀਂ"], "रद्द": ["Cancelled", "ਰੱਦ"], "इस फ़िल्टर में कोई बुकिंग नहीं।": ["No bookings in this filter.", "ਇਸ ਫ਼ਿਲਟਰ ਵਿੱਚ ਕੋਈ ਬੁਕਿੰਗ ਨਹੀਂ।"], "✔ जाँचा हुआ करें": ["✔ Verify", "✔ ਜਾਂਚਿਆ ਹੋਇਆ ਕਰੋ"], "✖ रिजेक्ट": ["✖ Reject", "✖ ਰਿਜੈਕਟ"], "⛔ ब्लॉक करें": ["⛔ Block", "⛔ ਬਲੌਕ ਕਰੋ"], "↩ फिर से जाँचा हुआ करें": ["↩ Verify again", "↩ ਦੁਬਾਰਾ ਜਾਂਚਿਆ ਹੋਇਆ ਕਰੋ"], "बंद": ["Closed", "ਬੰਦ"], " साल · ": [" yrs · ", " ਸਾਲ · "], "कारीगरों की सूची नहीं आ पाई। इंटरनेट देखें।": ["Could not load workers. Check the internet.", "ਕਾਰੀਗਰਾਂ ਦੀ ਸੂਚੀ ਨਹੀਂ ਆਈ। ਇੰਟਰਨੈੱਟ ਦੇਖੋ।"], "अभी कोई कारीगर आवेदन नहीं।": ["No worker applications yet.", "ਹਾਲੇ ਕੋਈ ਕਾਰੀਗਰ ਅਰਜ਼ੀ ਨਹੀਂ।"], "Supabase में ये SQL चलाएं": ["Run this SQL in Supabase", "Supabase ਵਿੱਚ ਇਹ SQL ਚਲਾਓ"], "SQL Editor खोलकर नीचे की लाइन paste करें और Run दबाएं। ध्यान दें: इससे हर कोई कारीगर का स्टेटस बदल सकता है, इसलिए असली लॉन्च से पहले इसे हटाना होगा।": ["Open the SQL Editor, paste the line below and press Run. Note: this lets anyone change a worker's status, so remove it before the real launch.", "SQL Editor ਖੋਲ੍ਹ ਕੇ ਹੇਠਾਂ ਦੀ ਲਾਈਨ paste ਕਰੋ ਅਤੇ Run ਦਬਾਓ। ਧਿਆਨ ਦਿਓ: ਇਸ ਨਾਲ ਹਰ ਕੋਈ ਕਾਰੀਗਰ ਦਾ ਸਟੇਟਸ ਬਦਲ ਸਕਦਾ ਹੈ, ਇਸ ਲਈ ਅਸਲੀ ਲਾਂਚ ਤੋਂ ਪਹਿਲਾਂ ਇਸਨੂੰ ਹਟਾਉਣਾ ਪਵੇਗਾ।"], "बदलाव सेव नहीं हुआ। Supabase में अनुमति (SQL) चाहिए।": ["Change not saved. Supabase permission (SQL) is needed.", "ਬਦਲਾਅ ਸੇਵ ਨਹੀਂ ਹੋਇਆ। Supabase ਵਿੱਚ ਇਜਾਜ਼ਤ (SQL) ਚਾਹੀਦੀ ਹੈ।"], "कारीगर चुनें।": ["Choose a worker.", "ਕਾਰੀਗਰ ਚੁਣੋ।"], "शुरू करें →": ["Get started →", "ਸ਼ੁਰੂ ਕਰੋ →"], "टेस्ट वर्ज़न": ["Test version", "ਟੈਸਟ ਵਰਜ਼ਨ"], "ऐप दोस्तों को भेजें": ["Share app with friends", "ਐਪ ਦੋਸਤਾਂ ਨੂੰ ਭੇਜੋ"], "शेयर ›": ["Share ›", "ਸ਼ੇਅਰ ›"], "घर के काम के लिए भरोसेमंद कारीगर, बस एक टैप में। GharMistri ऐप (टेस्ट वर्ज़न) आज़माएं:": ["Trusted workers for your home jobs, in one tap. Try the GharMistri app (test version):", "ਘਰ ਦੇ ਕੰਮ ਲਈ ਭਰੋਸੇਮੰਦ ਕਾਰੀਗਰ, ਬੱਸ ਇੱਕ ਟੈਪ ਵਿੱਚ। GharMistri ਐਪ (ਟੈਸਟ ਵਰਜ਼ਨ) ਅਜ਼ਮਾਓ:"], "घर के हर काम के लिए": ["For every job at home", "ਘਰ ਦੇ ਹਰ ਕੰਮ ਲਈ"], "ऑटो": ["Auto", "ਆਟੋ"], "लाइट": ["Light", "ਲਾਈਟ"], "डार्क": ["Dark", "ਡਾਰਕ"], "🔒 गोपनीयता नीति": ["🔒 Privacy Policy", "🔒 ਪਰਦੇਦਾਰੀ ਨੀਤੀ"], "काम कैसा रहा?": ["How was the work?", "ਕੰਮ ਕਿਹੋ ਜਿਹਾ ਰਿਹਾ?"], "आपकी रेटिंग": ["Your rating", "ਤੁਹਾਡੀ ਰੇਟਿੰਗ"], "धन्यवाद!": ["Thank you!", "ਧੰਨਵਾਦ!"], "⭐ रेटिंग दें": ["⭐ Give rating", "⭐ ਰੇਟਿੰਗ ਦਿਓ"], "✔ जाँचा हुआ": ["✔ Verified", "✔ ਜਾਂਚਿਆ ਹੋਇਆ"], "सपोर्ट का नंबर जल्द यहाँ जुड़ेगा।": ["The support number will be added here soon.", "ਸਪੋਰਟ ਦਾ ਨੰਬਰ ਜਲਦੀ ਇੱਥੇ ਜੁੜੇਗਾ।"], "WhatsApp पर लिखें": ["Message on WhatsApp", "WhatsApp 'ਤੇ ਲਿਖੋ"],
+    "सपोर्ट से बात करें": ["Talk to support", "ਸਪੋਰਟ ਨਾਲ ਗੱਲ ਕਰੋ"], "कॉल करें": ["Call", "ਕਾਲ ਕਰੋ"], "थीम": ["Theme", "ਥੀਮ"], "🔔 नई बुकिंग आई: ": ["🔔 New booking: ", "🔔 ਨਵੀਂ ਬੁਕਿੰਗ ਆਈ: "], "🔔 नया काम आया: ": ["🔔 New job: ", "🔔 ਨਵਾਂ ਕੰਮ ਆਇਆ: "], "🎉 कारीगर मिल गया: ": ["🎉 Worker assigned: ", "🎉 ਕਾਰੀਗਰ ਮਿਲ ਗਿਆ: "], "💬 कोटेशन आया: ": ["💬 Quote received: ", "💬 ਕੋਟੇਸ਼ਨ ਆਇਆ: "], "✅ काम पूरा हुआ": ["✅ Job completed", "✅ ਕੰਮ ਪੂਰਾ ਹੋਇਆ"], "बुकिंग रद्द हुई": ["Booking cancelled", "ਬੁਕਿੰਗ ਰੱਦ ਹੋਈ"], "👍 ग्राहक ने कोटेशन मंज़ूर किया": ["👍 Customer approved the quote", "👍 ਗਾਹਕ ਨੇ ਕੋਟੇਸ਼ਨ ਮਨਜ਼ੂਰ ਕੀਤਾ"], "🛡️ एडमिन": ["🛡️ Admin", "🛡️ ਐਡਮਿਨ"], "🛡️ एडमिन लॉगिन": ["🛡️ Admin login", "🛡️ ਐਡਮਿਨ ਲੌਗਇਨ"], "एडमिन का PIN डालें।": ["Enter the admin PIN.", "ਐਡਮਿਨ ਦਾ PIN ਪਾਓ।"], "खोलें": ["Open", "ਖੋਲ੍ਹੋ"], "PIN सही नहीं है।": ["Wrong PIN.", "PIN ਸਹੀ ਨਹੀਂ ਹੈ।"], "🛡️ एडमिन पैनल": ["🛡️ Admin panel", "🛡️ ਐਡਮਿਨ ਪੈਨਲ"], "🔒 लॉक करें": ["🔒 Lock", "🔒 ਲਾਕ ਕਰੋ"], "📊 डैशबोर्ड": ["📊 Dashboard", "📊 ਡੈਸ਼ਬੋਰਡ"], "📋 बुकिंग": ["📋 Bookings", "📋 ਬੁਕਿੰਗ"], "🧑‍🔧 कारीगर": ["🧑‍🔧 Workers", "🧑‍🔧 ਕਾਰੀਗਰ"], "बुकिंग": ["Bookings", "ਬੁਕਿੰਗ"], "नई बुकिंग": ["New bookings", "ਨਵੀਂ ਬੁਕਿੰਗ"], "चालू": ["Active", "ਚਾਲੂ"], "पूरी": ["Done", "ਪੂਰੀ"], "आज की बुकिंग": ["Today's bookings", "ਅੱਜ ਦੀ ਬੁਕਿੰਗ"], "कुल कैश (पूरे काम)": ["Total cash (done jobs)", "ਕੁੱਲ ਕੈਸ਼ (ਪੂਰੇ ਕੰਮ)"], "कारीगर": ["Workers", "ਕਾਰੀਗਰ"], "जाँच बाकी": ["Pending check", "ਜਾਂਚ ਬਾਕੀ"], "जाँचे हुए": ["Verified", "ਜਾਂਚੇ ਹੋਏ"], "कुल कारीगर": ["Total workers", "ਕੁੱਲ ਕਾਰੀਗਰ"], "नई बुकिंग देखें (": ["See new bookings (", "ਨਵੀਂ ਬੁਕਿੰਗ ਦੇਖੋ ("], "नए कारीगर जाँचें (": ["Check new workers (", "ਨਵੇਂ ਕਾਰੀਗਰ ਜਾਂਚੋ ("], ") ›": [") ›", ") ›"], "डेटा आख़िरी 100 बुकिंग का है।": ["Data covers the latest 100 bookings.", "ਡਾਟਾ ਆਖ਼ਰੀ 100 ਬੁਕਿੰਗ ਦਾ ਹੈ।"], "बदलें": ["Change", "ਬਦਲੋ"], "असाइन करें": ["Assign", "ਅਸਾਈਨ ਕਰੋ"], "असाइन करने के लिए पहले कोई कारीगर \"जाँचा हुआ\" करें।": ["To assign, first mark a worker as verified.", "ਅਸਾਈਨ ਕਰਨ ਲਈ ਪਹਿਲਾਂ ਕੋਈ ਕਾਰੀਗਰ \"ਜਾਂਚਿਆ ਹੋਇਆ\" ਕਰੋ।"], "कारीगर: अभी तय नहीं": ["Worker: not assigned yet", "ਕਾਰੀਗਰ: ਹਾਲੇ ਤੈਅ ਨਹੀਂ"], "❌ बुकिंग रद्द करें": ["❌ Cancel booking", "❌ ਬੁਕਿੰਗ ਰੱਦ ਕਰੋ"], "सभी": ["All", "ਸਾਰੀਆਂ"], "नई": ["New", "ਨਵੀਂ"], "रद्द": ["Cancelled", "ਰੱਦ"], "इस फ़िल्टर में कोई बुकिंग नहीं।": ["No bookings in this filter.", "ਇਸ ਫ਼ਿਲਟਰ ਵਿੱਚ ਕੋਈ ਬੁਕਿੰਗ ਨਹੀਂ।"], "✔ जाँचा हुआ करें": ["✔ Verify", "✔ ਜਾਂਚਿਆ ਹੋਇਆ ਕਰੋ"], "✖ रिजेक्ट": ["✖ Reject", "✖ ਰਿਜੈਕਟ"], "⛔ ब्लॉक करें": ["⛔ Block", "⛔ ਬਲੌਕ ਕਰੋ"], "↩ फिर से जाँचा हुआ करें": ["↩ Verify again", "↩ ਦੁਬਾਰਾ ਜਾਂਚਿਆ ਹੋਇਆ ਕਰੋ"], "बंद": ["Closed", "ਬੰਦ"], " साल · ": [" yrs · ", " ਸਾਲ · "], "कारीगरों की सूची नहीं आ पाई। इंटरनेट देखें।": ["Could not load workers. Check the internet.", "ਕਾਰੀਗਰਾਂ ਦੀ ਸੂਚੀ ਨਹੀਂ ਆਈ। ਇੰਟਰਨੈੱਟ ਦੇਖੋ।"], "अभी कोई कारीगर आवेदन नहीं।": ["No worker applications yet.", "ਹਾਲੇ ਕੋਈ ਕਾਰੀਗਰ ਅਰਜ਼ੀ ਨਹੀਂ।"], "Supabase में ये SQL चलाएं": ["Run this SQL in Supabase", "Supabase ਵਿੱਚ ਇਹ SQL ਚਲਾਓ"], "SQL Editor खोलकर नीचे की लाइन paste करें और Run दबाएं। ध्यान दें: इससे हर कोई कारीगर का स्टेटस बदल सकता है, इसलिए असली लॉन्च से पहले इसे हटाना होगा।": ["Open the SQL Editor, paste the line below and press Run. Note: this lets anyone change a worker's status, so remove it before the real launch.", "SQL Editor ਖੋਲ੍ਹ ਕੇ ਹੇਠਾਂ ਦੀ ਲਾਈਨ paste ਕਰੋ ਅਤੇ Run ਦਬਾਓ। ਧਿਆਨ ਦਿਓ: ਇਸ ਨਾਲ ਹਰ ਕੋਈ ਕਾਰੀਗਰ ਦਾ ਸਟੇਟਸ ਬਦਲ ਸਕਦਾ ਹੈ, ਇਸ ਲਈ ਅਸਲੀ ਲਾਂਚ ਤੋਂ ਪਹਿਲਾਂ ਇਸਨੂੰ ਹਟਾਉਣਾ ਪਵੇਗਾ।"], "बदलाव सेव नहीं हुआ। Supabase में अनुमति (SQL) चाहिए।": ["Change not saved. Supabase permission (SQL) is needed.", "ਬਦਲਾਅ ਸੇਵ ਨਹੀਂ ਹੋਇਆ। Supabase ਵਿੱਚ ਇਜਾਜ਼ਤ (SQL) ਚਾਹੀਦੀ ਹੈ।"], "कारीगर चुनें।": ["Choose a worker.", "ਕਾਰੀਗਰ ਚੁਣੋ।"], "शुरू करें →": ["Get started →", "ਸ਼ੁਰੂ ਕਰੋ →"], "टेस्ट वर्ज़न": ["Test version", "ਟੈਸਟ ਵਰਜ਼ਨ"], "ऐप दोस्तों को भेजें": ["Share app with friends", "ਐਪ ਦੋਸਤਾਂ ਨੂੰ ਭੇਜੋ"], "शेयर ›": ["Share ›", "ਸ਼ੇਅਰ ›"], "घर के काम के लिए भरोसेमंद कारीगर, बस एक टैप में। GharMistri ऐप (टेस्ट वर्ज़न) आज़माएं:": ["Trusted workers for your home jobs, in one tap. Try the GharMistri app (test version):", "ਘਰ ਦੇ ਕੰਮ ਲਈ ਭਰੋਸੇਮੰਦ ਕਾਰੀਗਰ, ਬੱਸ ਇੱਕ ਟੈਪ ਵਿੱਚ। GharMistri ਐਪ (ਟੈਸਟ ਵਰਜ਼ਨ) ਅਜ਼ਮਾਓ:"], "घर के हर काम के लिए": ["For every job at home", "ਘਰ ਦੇ ਹਰ ਕੰਮ ਲਈ"], "ऑटो": ["Auto", "ਆਟੋ"], "लाइट": ["Light", "ਲਾਈਟ"], "डार्क": ["Dark", "ਡਾਰਕ"], "🔒 गोपनीयता नीति": ["🔒 Privacy Policy", "🔒 ਪਰਦੇਦਾਰੀ ਨੀਤੀ"], "काम कैसा रहा?": ["How was the work?", "ਕੰਮ ਕਿਹੋ ਜਿਹਾ ਰਿਹਾ?"], "आपकी रेटिंग": ["Your rating", "ਤੁਹਾਡੀ ਰੇਟਿੰਗ"], "धन्यवाद!": ["Thank you!", "ਧੰਨਵਾਦ!"], "⭐ रेटिंग दें": ["⭐ Give rating", "⭐ ਰੇਟਿੰਗ ਦਿਓ"], "✔ जाँचा हुआ": ["✔ Verified", "✔ ਜਾਂਚਿਆ ਹੋਇਆ"], "सपोर्ट का नंबर जल्द यहाँ जुड़ेगा।": ["The support number will be added here soon.", "ਸਪੋਰਟ ਦਾ ਨੰਬਰ ਜਲਦੀ ਇੱਥੇ ਜੁੜੇਗਾ।"], "WhatsApp पर लिखें": ["Message on WhatsApp", "WhatsApp 'ਤੇ ਲਿਖੋ"],
     "यह टेस्ट वर्ज़न है। नियम और रेट अंतिम नहीं हैं, और असली पता या ID यहाँ न डालें।": ["This is a test version. Rules and rates are not final, and do not enter a real address or ID here.", "ਇਹ ਟੈਸਟ ਵਰਜਨ ਹੈ। ਨਿਯਮ ਅਤੇ ਰੇਟ ਅੰਤਿਮ ਨਹੀਂ ਹਨ, ਅਤੇ ਅਸਲੀ ਪਤਾ ਜਾਂ ID ਇੱਥੇ ਨਾ ਪਾਓ।"],
     "बुकिंग कैसे करें?": ["How to book?", "ਬੁਕਿੰਗ ਕਿਵੇਂ ਕਰੀਏ?"],
     "होम पर काम चुनें, कितना काम है और पता लिखें, फिर बुकिंग करें। कारीगर आपका काम लेगा और विज़िट पर आएगा।": ["Pick a service on Home, enter how much work and the address, then book. A craftsman will take the job and visit.", "ਹੋਮ 'ਤੇ ਕੰਮ ਚੁਣੋ, ਕਿੰਨਾ ਕੰਮ ਹੈ ਅਤੇ ਪਤਾ ਲਿਖੋ, ਫਿਰ ਬੁਕਿੰਗ ਕਰੋ। ਕਾਰੀਗਰ ਤੁਹਾਡਾ ਕੰਮ ਲਵੇਗਾ ਅਤੇ ਵਿਜ਼ਿਟ 'ਤੇ ਆਵੇਗਾ।"],
@@ -670,7 +675,7 @@
   }
   var ADMIN_PIN = "2468"; /* एडमिन का PIN — बदलने के लिए यहाँ नया PIN लिखें */
   var SUPPORT_PHONE = ""; /* यहाँ सपोर्ट का 10 अंक का नंबर लिखें, जैसे "9876543210" */
-  var APP_VERSION = "2.9 टेस्ट";
+  var APP_VERSION = "3.0 टेस्ट";
   var SKILLS = [["plumbing","प्लंबर"],["tile","टाइल फिटिंग"],["paint","पेंटर"],["brick","ईंट की चिनाई"],["carpenter","बढ़ई"],["pop","पीओपी वर्क"],["glass","काँच फिटिंग"],["electrician","इलेक्ट्रीशियन"],["labour","मज़दूर"]];
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -724,7 +729,36 @@
       var wr = await fetch(API.replace(/bookings$/, "workers") + (S.admin ? "?select=*&order=created_at.desc&limit=500" : "?select=phone,status&limit=500"), { headers: H });
       if (wr.ok) { S.workers = await wr.json(); S.workersOk = true; if (S.admin) S.aworkers = S.workers; } else { S.workersOk = false; }
     } catch (e) { S.workersOk = false; }
+    try { if (S.loaded) checkNotify(); } catch (e) {}
     maybeRender();
+  }
+  var notifT = 0;
+  function notify(msg) {
+    var e = document.getElementById("notif"); if (!e) return;
+    e.textContent = msg; e.classList.add("on");
+    try { if (navigator.vibrate) navigator.vibrate([140, 70, 140]); } catch (x) {}
+    clearTimeout(notifT); notifT = setTimeout(function () { e.classList.remove("on"); }, 6000);
+  }
+  (function () { var e = document.getElementById("notif"); if (e) e.addEventListener("click", function () { e.classList.remove("on"); }); })();
+  function checkNotify() {
+    if (!S.me) { S._seen = null; return; }
+    var cur = {}; S.bookings.forEach(function (b) { cur[b.id] = b.status; });
+    var prev = S._seen; S._seen = cur;
+    if (!prev) return;
+    var T2 = function (x) { return trs(x, S.lang); }, msgs = [];
+    var wOn = S.role === "worker" && myWorkerStatus() === "verified" && !S.off;
+    S.bookings.forEach(function (b) {
+      var isMine = b.cust_phone === S.me.phone, isNew = !(b.id in prev), was = prev[b.id];
+      if ((wOn || S.admin) && isNew && b.status === "requested" && !isMine) msgs.push(T2(S.admin && !wOn ? "🔔 नई बुकिंग आई: " : "🔔 नया काम आया: ") + svc(b.service).en);
+      if (isMine && !isNew && was !== b.status) {
+        if (b.status === "accepted") msgs.push(T2("🎉 कारीगर मिल गया: ") + (b.worker_name || ""));
+        else if (b.status === "quoted") msgs.push(T2("💬 कोटेशन आया: ") + inr(b.quote));
+        else if (b.status === "done") msgs.push(T2("✅ काम पूरा हुआ"));
+        else if (b.status === "cancelled") msgs.push(T2("बुकिंग रद्द हुई"));
+      }
+      if (b.worker_phone === S.me.phone && !isNew && was !== b.status && b.status === "approved") msgs.push(T2("👍 ग्राहक ने कोटेशन मंज़ूर किया"));
+    });
+    if (msgs.length) notify(msgs[0] + (msgs.length > 1 ? "  (+" + (msgs.length - 1) + ")" : ""));
   }
   async function patch(id, fields, onlyIfStatus) {
     var q = "?id=eq." + encodeURIComponent(id) + (onlyIfStatus ? "&status=eq." + onlyIfStatus : "");
@@ -1274,8 +1308,9 @@
       S.error = "";
       try {
         var r = await fetch(API.replace(/bookings$/, "workers") + "?phone=eq." + encodeURIComponent(el.dataset.p), { method: "PATCH", headers: Object.assign({ Prefer: "return=representation" }, H), body: JSON.stringify({ status: el.dataset.v }) });
-        var rows = r.ok ? await r.json() : [];
-        if (!r.ok || !rows.length) { S.error = "बदलाव सेव नहीं हुआ। Supabase में अनुमति (SQL) चाहिए।"; S.showsql = true; }
+        var txt = await r.text(), rows = []; try { rows = r.ok ? JSON.parse(txt || "[]") : []; } catch (x) {}
+        if (!r.ok) { S.error = "Error " + r.status + ": " + txt.slice(0, 160); S.showsql = true; }
+        else if (!rows.length) { S.error = "बदलाव सेव नहीं हुआ (0 row)। Supabase में अनुमति (SQL) चाहिए।"; S.showsql = true; }
       } catch (e) { S.error = "सेव नहीं हुआ: " + e.message; }
       await refresh(); return false;
     },
