@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem("gm_theme")||"auto";var d=t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light");}catch(e){}})();</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -339,11 +340,77 @@
   a.btn.ghost { background:var(--card2); color:var(--fg); }
   a.btn.dark { background:#0f1b33; color:#fff; }
   .btn.dark { background:#0f1b33; color:#fff; box-shadow:0 4px 14px rgba(15,27,51,.25); }
+  /* ---- v2.0 डार्क मोड ---- */
+  :root[data-theme="dark"] { --bg:#0d1322; --card:#172036; --card2:#202b45; --fg:#e9eefb; --muted:#9aa8c4; --line:#2a3655; --ac2:#ff9a5a; --warn:#fbbf24; --ok:#4ade80; color-scheme:dark; }
+  :root[data-theme="dark"] body { background:radial-gradient(900px 420px at 80% -10%, rgba(255,122,47,.10), transparent 60%), var(--bg); }
+  [data-theme="dark"] .card, [data-theme="dark"] .cc, [data-theme="dark"] .wc, [data-theme="dark"] .icard, [data-theme="dark"] .tcard, [data-theme="dark"] .rcard, [data-theme="dark"] .stat, [data-theme="dark"] details.faq { background:var(--card); border-color:var(--line); box-shadow:0 2px 12px rgba(0,0,0,.25); }
+  [data-theme="dark"] .rb, [data-theme="dark"] .wc .rb, [data-theme="dark"] .pkg, [data-theme="dark"] .chipr span { background:var(--card2); border-color:var(--line); }
+  [data-theme="dark"] .menubtn, [data-theme="dark"] .pillrow button, [data-theme="dark"] .cnt .ctl button, [data-theme="dark"] .step2 .ctl button, [data-theme="dark"] .tgrid button, [data-theme="dark"] .wrap > .row:first-child .menubtn, [data-theme="dark"] body.sub .subh button { background:var(--card2); color:var(--fg); border-color:var(--line); }
+  [data-theme="dark"] .menubtn svg, [data-theme="dark"] .wrap > .row:first-child .menubtn svg { stroke:var(--fg); }
+  [data-theme="dark"] .pillrow button[aria-pressed="true"] { background:#ff7a2f; color:#fff; border-color:#ff7a2f; }
+  [data-theme="dark"] .tgrid button[aria-pressed="true"] { background:rgba(255,122,47,.16); border-color:#ff7a2f; }
+  [data-theme="dark"] .seg, [data-theme="dark"] .segn { background:var(--card2); }
+  [data-theme="dark"] .seg button[aria-pressed="true"] { background:var(--card); color:#ff9a5a; }
+  [data-theme="dark"] .segn button[aria-pressed="true"] { background:#ff7a2f; color:#fff; }
+  [data-theme="dark"] input, [data-theme="dark"] select, [data-theme="dark"] textarea { background:var(--card2); border-color:var(--line); color:var(--fg); }
+  [data-theme="dark"] input::placeholder, [data-theme="dark"] textarea::placeholder { color:#7683a0; }
+  [data-theme="dark"] label { color:#c4cde2; }
+  [data-theme="dark"] .wrap > .row:first-child h1, [data-theme="dark"] .hello b, [data-theme="dark"] body.sub .subh, [data-theme="dark"] .subh b { color:#fff; }
+  [data-theme="dark"] .hello { color:#9aa8c4; }
+  [data-theme="dark"] .wrap > .row:first-child .brand img { box-shadow:0 4px 12px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.12); }
+  [data-theme="dark"] #bnav { background:rgba(23,32,54,.94); border-color:rgba(255,255,255,.07); box-shadow:0 8px 24px rgba(0,0,0,.45); }
+  [data-theme="dark"] #bnav button { color:#7f8db0; }
+  [data-theme="dark"] #bnav button[aria-current="page"] { background:rgba(255,122,47,.18); color:#ff9a5a; }
+  [data-theme="dark"] #drawer .panel { background:var(--card); }
+  [data-theme="dark"] #drawer .item[aria-current="page"] { background:rgba(255,122,47,.16); }
+  [data-theme="dark"] .tagp, [data-theme="dark"] .fee, [data-theme="dark"] .ct { background:rgba(255,122,47,.16); color:#ffb27f; }
+  [data-theme="dark"] .tagp.b { background:rgba(56,189,248,.16); color:#7dd3fc; }
+  [data-theme="dark"] .ct.g, [data-theme="dark"] .okbar { background:rgba(34,197,94,.14); border-color:rgba(34,197,94,.3); color:#6ee7a1; }
+  [data-theme="dark"] .chk { color:#6ee7a1; }
+  [data-theme="dark"] .bigotp { background:rgba(255,122,47,.12); border-color:rgba(255,178,127,.5); }
+  [data-theme="dark"] .bigotp b span { background:var(--card2); border-color:rgba(255,178,127,.5); color:#ff9a5a; }
+  [data-theme="dark"] .pkg .coin { background:rgba(255,122,47,.18); color:#ff9a5a; }
+  [data-theme="dark"] .est { background:rgba(255,122,47,.14); }
+  [data-theme="dark"] .est b, [data-theme="dark"] .stat b { color:#ff9a5a; }
+  [data-theme="dark"] .pill.ok, [data-theme="dark"] .vb { background:rgba(34,197,94,.18); color:#6ee7a1; }
+  [data-theme="dark"] .rt { color:#fbbf24; }
+  [data-theme="dark"] button.btn.ghost, [data-theme="dark"] a.btn.ghost { background:var(--card2); color:var(--fg); }
+  [data-theme="dark"] .menu button { color:var(--fg); }
+  [data-theme="dark"] .toast { background:rgba(34,197,94,.16); color:#6ee7a1; }
+  [data-theme="dark"] .err { background:rgba(248,113,113,.14); color:#fca5a5; }
+  [data-theme="dark"] .note { background:rgba(251,191,36,.12); color:#fbbf24; }
+  [data-theme="dark"] .st i { background:var(--card2); border-color:#3a4a70; }
+  [data-theme="dark"] .st:not(:first-child)::before { background:#33415f; }
+  [data-theme="dark"] .tile .ic { background:var(--card2); }
+  [data-theme="dark"] .kv span:first-child { color:var(--muted); }
+  [data-theme="dark"] .calc .tot { border-color:var(--line); }
+  [data-theme="dark"] .sech h2, [data-theme="dark"] h2 { color:var(--fg); }
+  [data-theme="dark"] #drawer .scrim { background:rgba(0,0,0,.6); }
+  /* ---- v2.2 स्प्लैश ---- */
+  @font-face { font-family:"GMLogo"; src:url(data:font/ttf;base64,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) format("truetype"); font-weight:700; font-display:block; }
+  #splash { position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#ff8a3d 0%,#f25a0a 100%); transition:opacity .45s ease, transform .45s ease; overflow:hidden; }
+  #splash::before { content:""; position:absolute; right:-90px; top:-90px; width:340px; height:340px; border-radius:50%; background:rgba(255,255,255,.08); }
+  #splash::after { content:""; position:absolute; left:-110px; bottom:-110px; width:300px; height:300px; border-radius:50%; background:rgba(15,27,51,.10); }
+  #splash.out { opacity:0; transform:scale(1.04); pointer-events:none; }
+  #splash .sp-in { position:relative; z-index:1; text-align:center; display:flex; flex-direction:column; align-items:center; animation:spIn .7s cubic-bezier(.2,.8,.2,1) both; }
+  #splash .sp-w { font-family:"GMLogo","Poppins",system-ui,sans-serif; font-weight:700; font-size:44px; line-height:1.1; letter-spacing:-.5px; white-space:nowrap; }
+  #splash .sp-w b { display:inline; font-weight:700; }
+  #splash .sp-w b:first-child { color:#fff; }
+  #splash .sp-w b:last-child { color:#0f1b33; }
+  #splash small { margin-top:18px; color:rgba(255,255,255,.88); font-size:.86rem; font-weight:500; letter-spacing:.2px; animation:spUp .6s .35s ease both; }
+  #splash .sp-bar { margin-top:26px; width:64px; height:4px; border-radius:4px; background:rgba(255,255,255,.28); overflow:hidden; position:relative; animation:spUp .6s .5s ease both; }
+  #splash .sp-bar::after { content:""; position:absolute; inset:0 auto 0 0; width:40%; border-radius:4px; background:#fff; animation:spSlide 1s ease-in-out infinite; }
+  @keyframes spIn { from { opacity:0; transform:scale(.86) translateY(8px); } to { opacity:1; transform:none; } }
+  @keyframes spUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+  @keyframes spSlide { 0% { transform:translateX(-100%); } 100% { transform:translateX(260%); } }
+  @media (prefers-reduced-motion: reduce) { #splash .sp-in, #splash small, #splash .sp-bar, #splash .sp-bar::after { animation:none; } }
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><div class="sp-in"><div class="sp-w"><b>Ghar</b><b>Mistri</b></div><small>घर के हर काम के लिए</small><div class="sp-bar"></div></div></div>
+<script>(function(){var t0=Date.now();function hide(){var e=document.getElementById("splash");if(!e||e.classList.contains("out"))return;e.classList.add("out");setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e);},500);}function go(){setTimeout(hide,Math.max(0,1400-(Date.now()-t0)));}if(document.readyState==="complete")go();else window.addEventListener("load",go);setTimeout(hide,4500);})();</script>
 <div class="wrap">
-  <div class="row"><div class="brand"><button id="menubtn" class="menubtn" data-a="menu" aria-label="मेन्यू खोलें" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><img src="icon-192.png" alt=""><h1>घर मिस्त्री</h1></div><span class="hdr-r"><span id="hello" class="hello"></span></span></div>
+  <div class="row"><div class="brand"><button id="menubtn" class="menubtn" data-a="menu" aria-label="मेन्यू खोलें" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><img src="logo-mark.png" alt=""><h1>घर मिस्त्री</h1></div><span class="hdr-r"><span id="hello" class="hello"></span></span></div>
   <div id="status"></div>
   <div id="app"></div>
 </div>
@@ -541,7 +608,7 @@
     "जाँचा हुआ ✔": ["Verified ✔", "ਜਾਂਚਿਆ ਹੋਇਆ ✔"], "जाँचा हुआ": ["Verified", "ਜਾਂਚਿਆ ਹੋਇਆ"], "जाँच में": ["Under review", "ਜਾਂਚ ਵਿੱਚ"],
     "ऐप अपडेट जाँचें": ["Check for app update", "ਐਪ ਅੱਪਡੇਟ ਜਾਂਚੋ"], "रीफ़्रेश ›": ["Refresh ›", "ਰੀਫ਼੍ਰੈਸ਼ ›"],
     "इस फ़ोन का सेव डेटा हटाएं": ["Remove saved data on this phone", "ਇਸ ਫ਼ੋਨ ਦਾ ਸੇਵ ਡੇਟਾ ਹਟਾਓ"], "हाँ, इस फ़ोन का डेटा हटाएं": ["Yes, remove data on this phone", "ਹਾਂ, ਇਸ ਫ਼ੋਨ ਦਾ ਡੇਟਾ ਹਟਾਓ"], "पक्का?": ["Sure?", "ਪੱਕਾ?"],
-    "सपोर्ट से बात करें": ["Talk to support", "ਸਪੋਰਟ ਨਾਲ ਗੱਲ ਕਰੋ"], "कॉल करें": ["Call", "ਕਾਲ ਕਰੋ"], "🔒 गोपनीयता नीति": ["🔒 Privacy Policy", "🔒 ਪਰਦੇਦਾਰੀ ਨੀਤੀ"], "काम कैसा रहा?": ["How was the work?", "ਕੰਮ ਕਿਹੋ ਜਿਹਾ ਰਿਹਾ?"], "आपकी रेटिंग": ["Your rating", "ਤੁਹਾਡੀ ਰੇਟਿੰਗ"], "धन्यवाद!": ["Thank you!", "ਧੰਨਵਾਦ!"], "⭐ रेटिंग दें": ["⭐ Give rating", "⭐ ਰੇਟਿੰਗ ਦਿਓ"], "✔ जाँचा हुआ": ["✔ Verified", "✔ ਜਾਂਚਿਆ ਹੋਇਆ"], "सपोर्ट का नंबर जल्द यहाँ जुड़ेगा।": ["The support number will be added here soon.", "ਸਪੋਰਟ ਦਾ ਨੰਬਰ ਜਲਦੀ ਇੱਥੇ ਜੁੜੇਗਾ।"], "WhatsApp पर लिखें": ["Message on WhatsApp", "WhatsApp 'ਤੇ ਲਿਖੋ"],
+    "सपोर्ट से बात करें": ["Talk to support", "ਸਪੋਰਟ ਨਾਲ ਗੱਲ ਕਰੋ"], "कॉल करें": ["Call", "ਕਾਲ ਕਰੋ"], "थीम": ["Theme", "ਥੀਮ"], "घर के हर काम के लिए": ["For every job at home", "ਘਰ ਦੇ ਹਰ ਕੰਮ ਲਈ"], "ऑटो": ["Auto", "ਆਟੋ"], "लाइट": ["Light", "ਲਾਈਟ"], "डार्क": ["Dark", "ਡਾਰਕ"], "🔒 गोपनीयता नीति": ["🔒 Privacy Policy", "🔒 ਪਰਦੇਦਾਰੀ ਨੀਤੀ"], "काम कैसा रहा?": ["How was the work?", "ਕੰਮ ਕਿਹੋ ਜਿਹਾ ਰਿਹਾ?"], "आपकी रेटिंग": ["Your rating", "ਤੁਹਾਡੀ ਰੇਟਿੰਗ"], "धन्यवाद!": ["Thank you!", "ਧੰਨਵਾਦ!"], "⭐ रेटिंग दें": ["⭐ Give rating", "⭐ ਰੇਟਿੰਗ ਦਿਓ"], "✔ जाँचा हुआ": ["✔ Verified", "✔ ਜਾਂਚਿਆ ਹੋਇਆ"], "सपोर्ट का नंबर जल्द यहाँ जुड़ेगा।": ["The support number will be added here soon.", "ਸਪੋਰਟ ਦਾ ਨੰਬਰ ਜਲਦੀ ਇੱਥੇ ਜੁੜੇਗਾ।"], "WhatsApp पर लिखें": ["Message on WhatsApp", "WhatsApp 'ਤੇ ਲਿਖੋ"],
     "यह टेस्ट वर्ज़न है। नियम और रेट अंतिम नहीं हैं, और असली पता या ID यहाँ न डालें।": ["This is a test version. Rules and rates are not final, and do not enter a real address or ID here.", "ਇਹ ਟੈਸਟ ਵਰਜਨ ਹੈ। ਨਿਯਮ ਅਤੇ ਰੇਟ ਅੰਤਿਮ ਨਹੀਂ ਹਨ, ਅਤੇ ਅਸਲੀ ਪਤਾ ਜਾਂ ID ਇੱਥੇ ਨਾ ਪਾਓ।"],
     "बुकिंग कैसे करें?": ["How to book?", "ਬੁਕਿੰਗ ਕਿਵੇਂ ਕਰੀਏ?"],
     "होम पर काम चुनें, कितना काम है और पता लिखें, फिर बुकिंग करें। कारीगर आपका काम लेगा और विज़िट पर आएगा।": ["Pick a service on Home, enter how much work and the address, then book. A craftsman will take the job and visit.", "ਹੋਮ 'ਤੇ ਕੰਮ ਚੁਣੋ, ਕਿੰਨਾ ਕੰਮ ਹੈ ਅਤੇ ਪਤਾ ਲਿਖੋ, ਫਿਰ ਬੁਕਿੰਗ ਕਰੋ। ਕਾਰੀਗਰ ਤੁਹਾਡਾ ਕੰਮ ਲਵੇਗਾ ਅਤੇ ਵਿਜ਼ਿਟ 'ਤੇ ਆਵੇਗਾ।"],
@@ -620,7 +687,7 @@
     });
   }
   var SUPPORT_PHONE = ""; /* यहाँ सपोर्ट का 10 अंक का नंबर लिखें, जैसे "9876543210" */
-  var APP_VERSION = "1.9 टेस्ट";
+  var APP_VERSION = "2.3 टेस्ट";
   var SKILLS = [["plumbing","प्लंबर"],["tile","टाइल फिटिंग"],["paint","पेंटर"],["brick","ईंट की चिनाई"],["carpenter","बढ़ई"],["pop","पीओपी वर्क"],["glass","काँच फिटिंग"],["electrician","इलेक्ट्रीशियन"],["labour","मज़दूर"]];
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -721,7 +788,7 @@
       '<button class="btn" data-a="setup">सेव करें</button><div id="s-err" class="muted"></div></div>';
   }
   function langPicker() {
-    return '<div class="card"><div class="muted" style="font-weight:600;margin-bottom:6px">भाषा</div><div class="pillrow">' + LANGS.map(function (l) { return '<button data-a="lang" data-v="' + l[0] + '" aria-pressed="' + (S.lang === l[0]) + '">' + l[1] + "</button>"; }).join("") + "</div></div>";
+    return '<div class="card"><div class="muted" style="font-weight:600;margin-bottom:6px">भाषा</div><div class="pillrow">' + LANGS.map(function (l) { return '<button data-a="lang" data-v="' + l[0] + '" aria-pressed="' + (S.lang === l[0]) + '">' + l[1] + "</button>"; }).join("") + "</div>" + themeRow() + "</div>";
   }
   function loginView() {
     return langPicker() + '<div class="card"><h2>शुरू करें</h2><p class="muted">टेस्ट के लिए सिर्फ़ नाम और फ़ोन नंबर काफ़ी है। असली पता या ID यहाँ न डालें।</p>' +
@@ -758,7 +825,7 @@
       '<button class="item" data-a="role" data-v="' + (S.role === "worker" ? "customer" : "worker") + '">' + (S.role === "worker" ? "👤 ग्राहक मोड" : "🔧 कारीगर मोड") + "</button>" +
       drawerItem("profile", "प्रोफ़ाइल और सेटिंग", "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c0-4 3.6-7 8-7s8 3 8 7") +
       drawerItem("help", "मदद और सवाल", "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7 M12 17h.01") +
-      '<div class="sp"></div>' + '<div style="padding:8px 4px"><div class="muted" style="font-weight:600;margin-bottom:6px">भाषा</div><div class="pillrow">' + LANGS.map(function (l) { return '<button data-a="lang" data-v="' + l[0] + '" aria-pressed="' + (S.lang === l[0]) + '">' + l[1] + "</button>"; }).join("") + "</div></div>" +
+      '<div class="sp"></div>' + '<div style="padding:8px 4px"><div class="muted" style="font-weight:600;margin-bottom:6px">भाषा</div><div class="pillrow">' + LANGS.map(function (l) { return '<button data-a="lang" data-v="' + l[0] + '" aria-pressed="' + (S.lang === l[0]) + '">' + l[1] + "</button>"; }).join("") + "</div>" + themeRow() + "</div>" +
       drawerItem("logout", "लॉग आउट", "M9 21H5V3h4 M16 17l5-5-5-5 M21 12H9", "danger") +
       '<div class="muted" style="text-align:center;padding-top:8px">GharMistri · ' + esc(APP_VERSION) + "</div></div>";
   }
@@ -951,6 +1018,17 @@
     return '<div class="row"><div class="row" style="justify-content:flex-start;flex-wrap:nowrap">' + (PHOTOS[s.id] ? '<img class="thumb" alt="" src="' + PHOTOS[s.id] + '">' : "") + '<span>' + nm(s) + '</span></div><span class="pill ' + st[1] + '">' + esc(st[0]) + "</span></div>" + stepper(b.status) +
       "<div>" + esc(b.detail || "") + '</div><div class="muted">' + esc(b.address || "") + (b.qty && !s.fixed ? " · " + b.qty + " " + esc(s.unit) : "") + " · " + esc((QUALITY[b.quality || 0] || QUALITY[0]).hi) + "</div>";
   }
+  function themePref() { try { return localStorage.getItem("gm_theme") || "auto"; } catch (e) { return "auto"; } }
+  function applyTheme() {
+    var t = themePref(), d = t === "dark" || (t === "auto" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", d ? "#0e1424" : "#ffffff");
+  }
+  try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme); } catch (e) {}
+  function themeRow() {
+    var p = themePref();
+    return '<div class="muted" style="font-weight:600;margin:10px 0 6px">थीम</div><div class="pillrow">' + [["auto", "ऑटो"], ["light", "लाइट"], ["dark", "डार्क"]].map(function (x) { return '<button data-a="theme" data-v="' + x[0] + '" aria-pressed="' + (p === x[0]) + '">' + x[1] + "</button>"; }).join("") + "</div>";
+  }
   function wInfo(phone) {
     var ver = S.workers.some(function (x) { return x.phone === phone && x.status === "verified"; });
     var rs = S.bookings.filter(function (x) { return x.worker_phone === phone && Number(x.rating) > 0; });
@@ -1115,6 +1193,7 @@
     },
     cancel: async function (el) { await safe(function () { return patch(el.dataset.id, { status: "cancelled" }); }); return false; },
     approve: async function (el) { await safe(function () { return patch(el.dataset.id, { status: "approved" }); }); return false; },
+    theme: function (el) { try { localStorage.setItem("gm_theme", el.dataset.v); } catch (e) {} applyTheme(); },
     rate: async function (el) { await safe(function () { return patch(el.dataset.id, { rating: Number(el.dataset.v) }); }); return false; },
     done: async function (el) { await safe(function () { return patch(el.dataset.id, { status: "done" }); }); return false; },
     accept: async function (el) {
