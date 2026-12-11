@@ -675,7 +675,7 @@
   }
   var ADMIN_PIN = "2468"; /* एडमिन का PIN — बदलने के लिए यहाँ नया PIN लिखें */
   var SUPPORT_PHONE = ""; /* यहाँ सपोर्ट का 10 अंक का नंबर लिखें, जैसे "9876543210" */
-  var APP_VERSION = "3.1 टेस्ट";
+  var APP_VERSION = "3.3 टेस्ट";
   var SKILLS = [["plumbing","प्लंबर"],["tile","टाइल फिटिंग"],["paint","पेंटर"],["brick","ईंट की चिनाई"],["carpenter","बढ़ई"],["pop","पीओपी वर्क"],["glass","काँच फिटिंग"],["electrician","इलेक्ट्रीशियन"],["labour","मज़दूर"]];
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -772,9 +772,9 @@
     if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && document.getElementById("app").contains(a)) return;
     render();
   }
-  function saveNav() { try { localStorage.setItem("gm_nav", JSON.stringify({ v: S.view || "", t: S.tab || "inst", sel: S.sel || "", d: S.draft || null })); } catch (e) {} }
+  function saveNav() { try { localStorage.setItem("gm_nav", JSON.stringify({ v: S.view || "", t: S.tab || "inst", sel: S.sel || "", d: S.draft || null, r: S.role || "customer", at: S.atab || "dash", af: S.afil || "all" })); } catch (e) {} }
   function render() { render0(); applyLang(); saveNav(); }
-  (function restoreNav() { try { var n = JSON.parse(localStorage.getItem("gm_nav") || "null"); if (!n) return; if (["inst", "day", "theka", "done"].indexOf(n.v) >= 0) S.view = n.v; if (["inst", "day", "theka"].indexOf(n.t) >= 0) S.tab = n.t; if (n.sel) S.sel = n.sel; if (n.d && typeof n.d === "object") S.draft = n.d; } catch (e) {} })();
+  (function restoreNav() { try { var n = JSON.parse(localStorage.getItem("gm_nav") || "null"); if (!n) return; if (["inst", "day", "theka", "done", "bookings", "help", "profile", "admin", "adminlogin"].indexOf(n.v) >= 0) S.view = n.v; if (n.r === "worker" || n.r === "customer") S.role = n.r; if (["dash", "bk", "wk"].indexOf(n.at) >= 0) S.atab = n.at; if (typeof n.af === "string") S.afil = n.af; if (["inst", "day", "theka"].indexOf(n.t) >= 0) S.tab = n.t; if (n.sel) S.sel = n.sel; if (n.d && typeof n.d === "object") S.draft = n.d; } catch (e) {} })();
   document.addEventListener("input", function () { setTimeout(saveNav, 0); });
   function render0() {
     var st = document.getElementById("status");
@@ -1117,7 +1117,7 @@
 
 
   /* ---- एडमिन ---- */
-  var SQL_ADMIN = 'create policy "anon update workers" on workers for update to anon using (true) with check (true);';
+  var SQL_ADMIN = 'grant update on public.workers to anon;\ndrop policy if exists "anon update workers" on workers;\ncreate policy "anon update workers" on workers for update to anon using (true) with check (true);';
   function fdate(x) { try { return new Date(x).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }
   function telA(p) { return p ? '<a href="tel:+91' + esc(p) + '">' + esc(p) + "</a>" : ""; }
   function aStat(n, l) { return '<div class="stat"><b>' + n + "</b><span>" + l + "</span></div>"; }
