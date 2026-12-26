@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Noto+Sans+Devanagari:wght@400;500;600;800&family=Noto+Sans+Gurmukhi:wght@400;500;600&display=swap">
-<title>GharMistri</title>
+<title>Gharmistry</title>
 <style>
   :root { --bg:#f6f7fb; --card:#ffffff; --card2:#eef1f7; --fg:#121a2b; --muted:#5d6a82; --accent:#ff7a2f; --ok:#15803d; --warn:#b45309; --line:#e1e6ef; --ac2:#d9540b; color-scheme:light; }
   * { box-sizing: border-box; }
@@ -392,6 +392,18 @@
   #notif { position:fixed; left:12px; right:12px; top:calc(10px + env(safe-area-inset-top, 0px)); z-index:60; background:#0f1b33; color:#fff; padding:12px 14px; border-radius:14px; font-size:.92rem; font-weight:500; box-shadow:0 10px 28px rgba(15,27,51,.35); border:1px solid rgba(255,255,255,.12); transform:translateY(-140%); opacity:0; transition:transform .35s ease, opacity .35s ease; pointer-events:none; }
   #notif.on { transform:none; opacity:1; pointer-events:auto; }
   [data-theme="dark"] #notif { background:#26324f; }
+  /* ---- v3.9 एडमिन चार्ट ---- */
+  .segn.s4 { grid-template-columns:repeat(4,1fr); }
+  .segn.s4 button { padding:9px 2px; font-size:.74rem; }
+  .chart { color:var(--fg); }
+  .chart svg text { fill:currentColor; font-size:9px; opacity:.65; }
+  .chart svg text.v { opacity:.9; font-weight:600; }
+  .hbar { display:flex; align-items:center; gap:8px; margin:7px 0; font-size:.85rem; }
+  .hbar .nm { flex:0 0 38%; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .hbar .tr { flex:1; background:rgba(120,130,150,.15); border-radius:6px; height:14px; overflow:hidden; }
+  .hbar .tr i { display:block; height:100%; background:#ff7a2f; border-radius:6px; }
+  .fgrid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .fgrid .full { grid-column:1 / -1; }
 </style>
 </head>
 <body>
@@ -451,7 +463,7 @@
     approved: ["काम मंज़ूर", ""], done: ["काम पूरा", "ok"], cancelled: ["रद्द", ""]
   };
 
-  var S = { admin: (function () { try { return sessionStorage.getItem("gm_admin") === "1"; } catch (e) { return false; } })(), atab: "dash", afil: "all", aworkers: [], showsql: false, role: "customer", me: null, bookings: [], loaded: false, error: "", draft: null, busy: false, view: "", workers: [], workersOk: false, joined: false, toast: "", wrow: null, wipe: false, drawer: false, lang: (function () { try { return localStorage.getItem("gm_lang") || "hi"; } catch (e) { return "hi"; } })(), off: (function () { try { return !!localStorage.getItem("gm_off"); } catch (e) { return false; } })(), q: "" };
+  var S = { admin: (function () { try { return sessionStorage.getItem("gm_admin") === "1"; } catch (e) { return false; } })(), atab: "dash", afil: "all", aq: "", asv: "", afr: "", ato: "", apg: 0, arv: "all", wq: "", wsk: "", aworkers: [], showsql: false, role: "customer", me: null, bookings: [], loaded: false, error: "", draft: null, busy: false, view: "", workers: [], workersOk: false, joined: false, toast: "", wrow: null, wipe: false, drawer: false, lang: (function () { try { return localStorage.getItem("gm_lang") || "hi"; } catch (e) { return "hi"; } })(), off: (function () { try { return !!localStorage.getItem("gm_off"); } catch (e) { return false; } })(), q: "" };
   /* ---- भाषा: हिन्दी (मूल) / English / ਪੰਜਾਬੀ ---- */
   var LANGS = [["hi", "हिन्दी"], ["en", "English"], ["pa", "ਪੰਜਾਬੀ"]];
   var T = {
@@ -462,7 +474,7 @@
     "🔒 OTP से सुरक्षा": ["🔒 OTP security", "🔒 OTP ਨਾਲ ਸੁਰੱਖਿਆ"],
     "🛡 30 दिन की वारंटी": ["🛡 30-day warranty", "🛡 30 ਦਿਨ ਦੀ ਵਾਰੰਟੀ"],
     "💵 काम के बाद कैश": ["💵 Cash after work", "💵 ਕੰਮ ਤੋਂ ਬਾਅਦ ਕੈਸ਼"],
-    "घर मिस्त्री": ["GharMistri", "ਘਰ ਮਿਸਤਰੀ"],
+    "घर मिस्त्री": ["Gharmistry", "ਘਰ ਮਿਸਤਰੀ"],
     "टेस्ट वर्ज़न": ["Test version", "ਟੈਸਟ ਵਰਜਨ"],
     "टेस्ट": ["Test", "ਟੈਸਟ"],
     "मेन्यू खोलें": ["Open menu", "ਮੀਨੂ ਖੋਲ੍ਹੋ"],
@@ -595,7 +607,7 @@
     "जाँचा हुआ ✔": ["Verified ✔", "ਜਾਂਚਿਆ ਹੋਇਆ ✔"], "जाँचा हुआ": ["Verified", "ਜਾਂਚਿਆ ਹੋਇਆ"], "जाँच में": ["Under review", "ਜਾਂਚ ਵਿੱਚ"],
     "ऐप अपडेट जाँचें": ["Check for app update", "ਐਪ ਅੱਪਡੇਟ ਜਾਂਚੋ"], "रीफ़्रेश ›": ["Refresh ›", "ਰੀਫ਼੍ਰੈਸ਼ ›"],
     "इस फ़ोन का सेव डेटा हटाएं": ["Remove saved data on this phone", "ਇਸ ਫ਼ੋਨ ਦਾ ਸੇਵ ਡੇਟਾ ਹਟਾਓ"], "हाँ, इस फ़ोन का डेटा हटाएं": ["Yes, remove data on this phone", "ਹਾਂ, ਇਸ ਫ਼ੋਨ ਦਾ ਡੇਟਾ ਹਟਾਓ"], "पक्का?": ["Sure?", "ਪੱਕਾ?"],
-    "सपोर्ट से बात करें": ["Talk to support", "ਸਪੋਰਟ ਨਾਲ ਗੱਲ ਕਰੋ"], "कॉल करें": ["Call", "ਕਾਲ ਕਰੋ"], "थीम": ["Theme", "ਥੀਮ"], "🔔 नई बुकिंग आई: ": ["🔔 New booking: ", "🔔 ਨਵੀਂ ਬੁਕਿੰਗ ਆਈ: "], "🔔 नया काम आया: ": ["🔔 New job: ", "🔔 ਨਵਾਂ ਕੰਮ ਆਇਆ: "], "🎉 कारीगर मिल गया: ": ["🎉 Worker assigned: ", "🎉 ਕਾਰੀਗਰ ਮਿਲ ਗਿਆ: "], "💬 कोटेशन आया: ": ["💬 Quote received: ", "💬 ਕੋਟੇਸ਼ਨ ਆਇਆ: "], "✅ काम पूरा हुआ": ["✅ Job completed", "✅ ਕੰਮ ਪੂਰਾ ਹੋਇਆ"], "बुकिंग रद्द हुई": ["Booking cancelled", "ਬੁਕਿੰਗ ਰੱਦ ਹੋਈ"], "👍 ग्राहक ने कोटेशन मंज़ूर किया": ["👍 Customer approved the quote", "👍 ਗਾਹਕ ਨੇ ਕੋਟੇਸ਼ਨ ਮਨਜ਼ੂਰ ਕੀਤਾ"], "🛡️ एडमिन": ["🛡️ Admin", "🛡️ ਐਡਮਿਨ"], "🛡️ एडमिन लॉगिन": ["🛡️ Admin login", "🛡️ ਐਡਮਿਨ ਲੌਗਇਨ"], "एडमिन का PIN डालें।": ["Enter the admin PIN.", "ਐਡਮਿਨ ਦਾ PIN ਪਾਓ।"], "खोलें": ["Open", "ਖੋਲ੍ਹੋ"], "PIN सही नहीं है।": ["Wrong PIN.", "PIN ਸਹੀ ਨਹੀਂ ਹੈ।"], "🛡️ एडमिन पैनल": ["🛡️ Admin panel", "🛡️ ਐਡਮਿਨ ਪੈਨਲ"], "🔒 लॉक करें": ["🔒 Lock", "🔒 ਲਾਕ ਕਰੋ"], "📊 डैशबोर्ड": ["📊 Dashboard", "📊 ਡੈਸ਼ਬੋਰਡ"], "📋 बुकिंग": ["📋 Bookings", "📋 ਬੁਕਿੰਗ"], "🧑‍🔧 कारीगर": ["🧑‍🔧 Workers", "🧑‍🔧 ਕਾਰੀਗਰ"], "बुकिंग": ["Bookings", "ਬੁਕਿੰਗ"], "नई बुकिंग": ["New bookings", "ਨਵੀਂ ਬੁਕਿੰਗ"], "चालू": ["Active", "ਚਾਲੂ"], "पूरी": ["Done", "ਪੂਰੀ"], "आज की बुकिंग": ["Today's bookings", "ਅੱਜ ਦੀ ਬੁਕਿੰਗ"], "कुल कैश (पूरे काम)": ["Total cash (done jobs)", "ਕੁੱਲ ਕੈਸ਼ (ਪੂਰੇ ਕੰਮ)"], "कारीगर": ["Workers", "ਕਾਰੀਗਰ"], "जाँच बाकी": ["Pending check", "ਜਾਂਚ ਬਾਕੀ"], "जाँचे हुए": ["Verified", "ਜਾਂਚੇ ਹੋਏ"], "कुल कारीगर": ["Total workers", "ਕੁੱਲ ਕਾਰੀਗਰ"], "नई बुकिंग देखें (": ["See new bookings (", "ਨਵੀਂ ਬੁਕਿੰਗ ਦੇਖੋ ("], "नए कारीगर जाँचें (": ["Check new workers (", "ਨਵੇਂ ਕਾਰੀਗਰ ਜਾਂਚੋ ("], ") ›": [") ›", ") ›"], "डेटा आख़िरी 100 बुकिंग का है।": ["Data covers the latest 100 bookings.", "ਡਾਟਾ ਆਖ਼ਰੀ 100 ਬੁਕਿੰਗ ਦਾ ਹੈ।"], "बदलें": ["Change", "ਬਦਲੋ"], "असाइन करें": ["Assign", "ਅਸਾਈਨ ਕਰੋ"], "असाइन करने के लिए पहले कोई कारीगर \"जाँचा हुआ\" करें।": ["To assign, first mark a worker as verified.", "ਅਸਾਈਨ ਕਰਨ ਲਈ ਪਹਿਲਾਂ ਕੋਈ ਕਾਰੀਗਰ \"ਜਾਂਚਿਆ ਹੋਇਆ\" ਕਰੋ।"], "कारीगर: अभी तय नहीं": ["Worker: not assigned yet", "ਕਾਰੀਗਰ: ਹਾਲੇ ਤੈਅ ਨਹੀਂ"], "❌ बुकिंग रद्द करें": ["❌ Cancel booking", "❌ ਬੁਕਿੰਗ ਰੱਦ ਕਰੋ"], "सभी": ["All", "ਸਾਰੀਆਂ"], "नई": ["New", "ਨਵੀਂ"], "रद्द": ["Cancelled", "ਰੱਦ"], "इस फ़िल्टर में कोई बुकिंग नहीं।": ["No bookings in this filter.", "ਇਸ ਫ਼ਿਲਟਰ ਵਿੱਚ ਕੋਈ ਬੁਕਿੰਗ ਨਹੀਂ।"], "✔ जाँचा हुआ करें": ["✔ Verify", "✔ ਜਾਂਚਿਆ ਹੋਇਆ ਕਰੋ"], "✖ रिजेक्ट": ["✖ Reject", "✖ ਰਿਜੈਕਟ"], "⛔ ब्लॉक करें": ["⛔ Block", "⛔ ਬਲੌਕ ਕਰੋ"], "↩ फिर से जाँचा हुआ करें": ["↩ Verify again", "↩ ਦੁਬਾਰਾ ਜਾਂਚਿਆ ਹੋਇਆ ਕਰੋ"], "बंद": ["Closed", "ਬੰਦ"], " साल · ": [" yrs · ", " ਸਾਲ · "], "कारीगरों की सूची नहीं आ पाई। इंटरनेट देखें।": ["Could not load workers. Check the internet.", "ਕਾਰੀਗਰਾਂ ਦੀ ਸੂਚੀ ਨਹੀਂ ਆਈ। ਇੰਟਰਨੈੱਟ ਦੇਖੋ।"], "अभी कोई कारीगर आवेदन नहीं।": ["No worker applications yet.", "ਹਾਲੇ ਕੋਈ ਕਾਰੀਗਰ ਅਰਜ਼ੀ ਨਹੀਂ।"], "Supabase में ये SQL चलाएं": ["Run this SQL in Supabase", "Supabase ਵਿੱਚ ਇਹ SQL ਚਲਾਓ"], "SQL Editor खोलकर नीचे की लाइन paste करें और Run दबाएं। ध्यान दें: इससे हर कोई कारीगर का स्टेटस बदल सकता है, इसलिए असली लॉन्च से पहले इसे हटाना होगा।": ["Open the SQL Editor, paste the line below and press Run. Note: this lets anyone change a worker's status, so remove it before the real launch.", "SQL Editor ਖੋਲ੍ਹ ਕੇ ਹੇਠਾਂ ਦੀ ਲਾਈਨ paste ਕਰੋ ਅਤੇ Run ਦਬਾਓ। ਧਿਆਨ ਦਿਓ: ਇਸ ਨਾਲ ਹਰ ਕੋਈ ਕਾਰੀਗਰ ਦਾ ਸਟੇਟਸ ਬਦਲ ਸਕਦਾ ਹੈ, ਇਸ ਲਈ ਅਸਲੀ ਲਾਂਚ ਤੋਂ ਪਹਿਲਾਂ ਇਸਨੂੰ ਹਟਾਉਣਾ ਪਵੇਗਾ।"], "बदलाव सेव नहीं हुआ। Supabase में अनुमति (SQL) चाहिए।": ["Change not saved. Supabase permission (SQL) is needed.", "ਬਦਲਾਅ ਸੇਵ ਨਹੀਂ ਹੋਇਆ। Supabase ਵਿੱਚ ਇਜਾਜ਼ਤ (SQL) ਚਾਹੀਦੀ ਹੈ।"], "कारीगर चुनें।": ["Choose a worker.", "ਕਾਰੀਗਰ ਚੁਣੋ।"], "शुरू करें →": ["Get started →", "ਸ਼ੁਰੂ ਕਰੋ →"], "टेस्ट वर्ज़न": ["Test version", "ਟੈਸਟ ਵਰਜ਼ਨ"], "ऐप दोस्तों को भेजें": ["Share app with friends", "ਐਪ ਦੋਸਤਾਂ ਨੂੰ ਭੇਜੋ"], "शेयर ›": ["Share ›", "ਸ਼ੇਅਰ ›"], "घर के काम के लिए भरोसेमंद कारीगर, बस एक टैप में। GharMistri ऐप (टेस्ट वर्ज़न) आज़माएं:": ["Trusted workers for your home jobs, in one tap. Try the GharMistri app (test version):", "ਘਰ ਦੇ ਕੰਮ ਲਈ ਭਰੋਸੇਮੰਦ ਕਾਰੀਗਰ, ਬੱਸ ਇੱਕ ਟੈਪ ਵਿੱਚ। GharMistri ਐਪ (ਟੈਸਟ ਵਰਜ਼ਨ) ਅਜ਼ਮਾਓ:"], "घर के हर काम के लिए": ["For every job at home", "ਘਰ ਦੇ ਹਰ ਕੰਮ ਲਈ"], "ऑटो": ["Auto", "ਆਟੋ"], "लाइट": ["Light", "ਲਾਈਟ"], "डार्क": ["Dark", "ਡਾਰਕ"], "🔒 गोपनीयता नीति": ["🔒 Privacy Policy", "🔒 ਪਰਦੇਦਾਰੀ ਨੀਤੀ"], "काम कैसा रहा?": ["How was the work?", "ਕੰਮ ਕਿਹੋ ਜਿਹਾ ਰਿਹਾ?"], "आपकी रेटिंग": ["Your rating", "ਤੁਹਾਡੀ ਰੇਟਿੰਗ"], "धन्यवाद!": ["Thank you!", "ਧੰਨਵਾਦ!"], "⭐ रेटिंग दें": ["⭐ Give rating", "⭐ ਰੇਟਿੰਗ ਦਿਓ"], "✔ जाँचा हुआ": ["✔ Verified", "✔ ਜਾਂਚਿਆ ਹੋਇਆ"], "सपोर्ट का नंबर जल्द यहाँ जुड़ेगा।": ["The support number will be added here soon.", "ਸਪੋਰਟ ਦਾ ਨੰਬਰ ਜਲਦੀ ਇੱਥੇ ਜੁੜੇਗਾ।"], "WhatsApp पर लिखें": ["Message on WhatsApp", "WhatsApp 'ਤੇ ਲਿਖੋ"],
+    "सपोर्ट से बात करें": ["Talk to support", "ਸਪੋਰਟ ਨਾਲ ਗੱਲ ਕਰੋ"], "कॉल करें": ["Call", "ਕਾਲ ਕਰੋ"], "थीम": ["Theme", "ਥੀਮ"], "सेवा": ["Service", "ਸੇਵਾ"], "⭐ रिव्यू": ["⭐ Reviews", "⭐ ਰਿਵਿਊ"], "पिछले 14 दिन की बुकिंग": ["Bookings, last 14 days", "ਪਿਛਲੇ 14 ਦਿਨ ਦੀ ਬੁਕਿੰਗ"], "पिछले 6 महीने की बुकिंग": ["Bookings, last 6 months", "ਪਿਛਲੇ 6 ਮਹੀਨੇ ਦੀ ਬੁਕਿੰਗ"], "सबसे ज़्यादा बुक हुई सेवाएँ": ["Most booked services", "ਸਭ ਤੋਂ ਵੱਧ ਬੁੱਕ ਹੋਈਆਂ ਸੇਵਾਵਾਂ"], "महीने की कमाई (पूरे काम)": ["Monthly earnings (completed jobs)", "ਮਹੀਨੇ ਦੀ ਕਮਾਈ (ਪੂਰੇ ਕੰਮ)"], "पूरे हुए काम का कैश यहाँ दिखेगा।": ["Cash from completed jobs will show here.", "ਪੂਰੇ ਹੋਏ ਕੰਮ ਦਾ ਕੈਸ਼ ਇੱਥੇ ਦਿਖੇਗਾ।"], "अभी डेटा नहीं।": ["No data yet.", "ਅਜੇ ਡਾਟਾ ਨਹੀਂ।"], "स्टेटस के हिसाब से": ["By status", "ਸਟੇਟਸ ਮੁਤਾਬਕ"], "कारीगर तय": ["Assigned", "ਕਾਰੀਗਰ ਤੈਅ"], "कोटेशन आया": ["Quoted", "ਕੋਟੇਸ਼ਨ ਆਇਆ"], "मंज़ूर": ["Approved", "ਮਨਜ਼ੂਰ"], "डेटा आख़िरी 1000 बुकिंग का है।": ["Data covers the last 1000 bookings.", "ਡਾਟਾ ਆਖ਼ਰੀ 1000 ਬੁਕਿੰਗਾਂ ਦਾ ਹੈ।"], "खोजें": ["Search", "ਖੋਜੋ"], "रेफ़रेंस, नाम, फ़ोन या पता": ["Reference, name, phone or address", "ਰੈਫ਼ਰੈਂਸ, ਨਾਮ, ਫ਼ੋਨ ਜਾਂ ਪਤਾ"], "सभी सेवाएँ": ["All services", "ਸਾਰੀਆਂ ਸੇਵਾਵਾਂ"], "तारीख़ से": ["From date", "ਤਾਰੀਖ਼ ਤੋਂ"], "तारीख़ तक": ["To date", "ਤਾਰੀਖ਼ ਤੱਕ"], "लागू करें": ["Apply", "ਲਾਗੂ ਕਰੋ"], "साफ़ करें": ["Clear", "ਸਾਫ਼ ਕਰੋ"], "‹ पिछला": ["‹ Previous", "‹ ਪਿਛਲਾ"], "अगला ›": ["Next ›", "ਅਗਲਾ ›"], "पेज ": ["Page ", "ਪੰਨਾ "], "कुल ": ["Total ", "ਕੁੱਲ "], "कोई बुकिंग नहीं मिली।": ["No bookings found.", "ਕੋਈ ਬੁਕਿੰਗ ਨਹੀਂ ਮਿਲੀ।"], "सभी रेटिंग": ["All ratings", "ਸਾਰੀਆਂ ਰੇਟਿੰਗਾਂ"], "कुल रिव्यू": ["Total reviews", "ਕੁੱਲ ਰਿਵਿਊ"], "औसत रेटिंग": ["Average rating", "ਔਸਤ ਰੇਟਿੰਗ"], "अभी कोई रिव्यू नहीं।": ["No reviews yet.", "ਅਜੇ ਕੋਈ ਰਿਵਿਊ ਨਹੀਂ।"], "कारीगर खोजें": ["Find craftsman", "ਕਾਰੀਗਰ ਖੋਜੋ"], "नाम या फ़ोन": ["Name or phone", "ਨਾਮ ਜਾਂ ਫ਼ੋਨ"], "सभी हुनर": ["All skills", "ਸਾਰੇ ਹੁਨਰ"], "आपकी रेटिंग": ["Your rating", "ਤੁਹਾਡੀ ਰੇਟਿੰਗ"], "🔔 नई बुकिंग आई: ": ["🔔 New booking: ", "🔔 ਨਵੀਂ ਬੁਕਿੰਗ ਆਈ: "], "🔔 नया काम आया: ": ["🔔 New job: ", "🔔 ਨਵਾਂ ਕੰਮ ਆਇਆ: "], "🎉 कारीगर मिल गया: ": ["🎉 Worker assigned: ", "🎉 ਕਾਰੀਗਰ ਮਿਲ ਗਿਆ: "], "💬 कोटेशन आया: ": ["💬 Quote received: ", "💬 ਕੋਟੇਸ਼ਨ ਆਇਆ: "], "✅ काम पूरा हुआ": ["✅ Job completed", "✅ ਕੰਮ ਪੂਰਾ ਹੋਇਆ"], "बुकिंग रद्द हुई": ["Booking cancelled", "ਬੁਕਿੰਗ ਰੱਦ ਹੋਈ"], "👍 ग्राहक ने कोटेशन मंज़ूर किया": ["👍 Customer approved the quote", "👍 ਗਾਹਕ ਨੇ ਕੋਟੇਸ਼ਨ ਮਨਜ਼ੂਰ ਕੀਤਾ"], "🛡️ एडमिन": ["🛡️ Admin", "🛡️ ਐਡਮਿਨ"], "🛡️ एडमिन लॉगिन": ["🛡️ Admin login", "🛡️ ਐਡਮਿਨ ਲੌਗਇਨ"], "एडमिन का PIN डालें।": ["Enter the admin PIN.", "ਐਡਮਿਨ ਦਾ PIN ਪਾਓ।"], "खोलें": ["Open", "ਖੋਲ੍ਹੋ"], "PIN सही नहीं है।": ["Wrong PIN.", "PIN ਸਹੀ ਨਹੀਂ ਹੈ।"], "🛡️ एडमिन पैनल": ["🛡️ Admin panel", "🛡️ ਐਡਮਿਨ ਪੈਨਲ"], "🔒 लॉक करें": ["🔒 Lock", "🔒 ਲਾਕ ਕਰੋ"], "📊 डैशबोर्ड": ["📊 Dashboard", "📊 ਡੈਸ਼ਬੋਰਡ"], "📋 बुकिंग": ["📋 Bookings", "📋 ਬੁਕਿੰਗ"], "🧑‍🔧 कारीगर": ["🧑‍🔧 Workers", "🧑‍🔧 ਕਾਰੀਗਰ"], "बुकिंग": ["Bookings", "ਬੁਕਿੰਗ"], "नई बुकिंग": ["New bookings", "ਨਵੀਂ ਬੁਕਿੰਗ"], "चालू": ["Active", "ਚਾਲੂ"], "पूरी": ["Done", "ਪੂਰੀ"], "आज की बुकिंग": ["Today's bookings", "ਅੱਜ ਦੀ ਬੁਕਿੰਗ"], "कुल कैश (पूरे काम)": ["Total cash (done jobs)", "ਕੁੱਲ ਕੈਸ਼ (ਪੂਰੇ ਕੰਮ)"], "कारीगर": ["Workers", "ਕਾਰੀਗਰ"], "जाँच बाकी": ["Pending check", "ਜਾਂਚ ਬਾਕੀ"], "जाँचे हुए": ["Verified", "ਜਾਂਚੇ ਹੋਏ"], "कुल कारीगर": ["Total workers", "ਕੁੱਲ ਕਾਰੀਗਰ"], "नई बुकिंग देखें (": ["See new bookings (", "ਨਵੀਂ ਬੁਕਿੰਗ ਦੇਖੋ ("], "नए कारीगर जाँचें (": ["Check new workers (", "ਨਵੇਂ ਕਾਰੀਗਰ ਜਾਂਚੋ ("], ") ›": [") ›", ") ›"], "डेटा आख़िरी 100 बुकिंग का है।": ["Data covers the latest 100 bookings.", "ਡਾਟਾ ਆਖ਼ਰੀ 100 ਬੁਕਿੰਗ ਦਾ ਹੈ।"], "बदलें": ["Change", "ਬਦਲੋ"], "असाइन करें": ["Assign", "ਅਸਾਈਨ ਕਰੋ"], "असाइन करने के लिए पहले कोई कारीगर \"जाँचा हुआ\" करें।": ["To assign, first mark a worker as verified.", "ਅਸਾਈਨ ਕਰਨ ਲਈ ਪਹਿਲਾਂ ਕੋਈ ਕਾਰੀਗਰ \"ਜਾਂਚਿਆ ਹੋਇਆ\" ਕਰੋ।"], "कारीगर: अभी तय नहीं": ["Worker: not assigned yet", "ਕਾਰੀਗਰ: ਹਾਲੇ ਤੈਅ ਨਹੀਂ"], "❌ बुकिंग रद्द करें": ["❌ Cancel booking", "❌ ਬੁਕਿੰਗ ਰੱਦ ਕਰੋ"], "सभी": ["All", "ਸਾਰੀਆਂ"], "नई": ["New", "ਨਵੀਂ"], "रद्द": ["Cancelled", "ਰੱਦ"], "इस फ़िल्टर में कोई बुकिंग नहीं।": ["No bookings in this filter.", "ਇਸ ਫ਼ਿਲਟਰ ਵਿੱਚ ਕੋਈ ਬੁਕਿੰਗ ਨਹੀਂ।"], "✔ जाँचा हुआ करें": ["✔ Verify", "✔ ਜਾਂਚਿਆ ਹੋਇਆ ਕਰੋ"], "✖ रिजेक्ट": ["✖ Reject", "✖ ਰਿਜੈਕਟ"], "⛔ ब्लॉक करें": ["⛔ Block", "⛔ ਬਲੌਕ ਕਰੋ"], "↩ फिर से जाँचा हुआ करें": ["↩ Verify again", "↩ ਦੁਬਾਰਾ ਜਾਂਚਿਆ ਹੋਇਆ ਕਰੋ"], "बंद": ["Closed", "ਬੰਦ"], " साल · ": [" yrs · ", " ਸਾਲ · "], "कारीगरों की सूची नहीं आ पाई। इंटरनेट देखें।": ["Could not load workers. Check the internet.", "ਕਾਰੀਗਰਾਂ ਦੀ ਸੂਚੀ ਨਹੀਂ ਆਈ। ਇੰਟਰਨੈੱਟ ਦੇਖੋ।"], "अभी कोई कारीगर आवेदन नहीं।": ["No worker applications yet.", "ਹਾਲੇ ਕੋਈ ਕਾਰੀਗਰ ਅਰਜ਼ੀ ਨਹੀਂ।"], "Supabase में ये SQL चलाएं": ["Run this SQL in Supabase", "Supabase ਵਿੱਚ ਇਹ SQL ਚਲਾਓ"], "SQL Editor खोलकर नीचे की लाइन paste करें और Run दबाएं। ध्यान दें: इससे हर कोई कारीगर का स्टेटस बदल सकता है, इसलिए असली लॉन्च से पहले इसे हटाना होगा।": ["Open the SQL Editor, paste the line below and press Run. Note: this lets anyone change a worker's status, so remove it before the real launch.", "SQL Editor ਖੋਲ੍ਹ ਕੇ ਹੇਠਾਂ ਦੀ ਲਾਈਨ paste ਕਰੋ ਅਤੇ Run ਦਬਾਓ। ਧਿਆਨ ਦਿਓ: ਇਸ ਨਾਲ ਹਰ ਕੋਈ ਕਾਰੀਗਰ ਦਾ ਸਟੇਟਸ ਬਦਲ ਸਕਦਾ ਹੈ, ਇਸ ਲਈ ਅਸਲੀ ਲਾਂਚ ਤੋਂ ਪਹਿਲਾਂ ਇਸਨੂੰ ਹਟਾਉਣਾ ਪਵੇਗਾ।"], "बदलाव सेव नहीं हुआ। Supabase में अनुमति (SQL) चाहिए।": ["Change not saved. Supabase permission (SQL) is needed.", "ਬਦਲਾਅ ਸੇਵ ਨਹੀਂ ਹੋਇਆ। Supabase ਵਿੱਚ ਇਜਾਜ਼ਤ (SQL) ਚਾਹੀਦੀ ਹੈ।"], "कारीगर चुनें।": ["Choose a worker.", "ਕਾਰੀਗਰ ਚੁਣੋ।"], "शुरू करें →": ["Get started →", "ਸ਼ੁਰੂ ਕਰੋ →"], "टेस्ट वर्ज़न": ["Test version", "ਟੈਸਟ ਵਰਜ਼ਨ"], "ऐप दोस्तों को भेजें": ["Share app with friends", "ਐਪ ਦੋਸਤਾਂ ਨੂੰ ਭੇਜੋ"], "शेयर ›": ["Share ›", "ਸ਼ੇਅਰ ›"], "घर के काम के लिए भरोसेमंद कारीगर, बस एक टैप में। Gharmistry ऐप (टेस्ट वर्ज़न) आज़माएं:": ["Trusted workers for your home jobs, in one tap. Try the Gharmistry app (test version):", "ਘਰ ਦੇ ਕੰਮ ਲਈ ਭਰੋਸੇਮੰਦ ਕਾਰੀਗਰ, ਬੱਸ ਇੱਕ ਟੈਪ ਵਿੱਚ। Gharmistry ਐਪ (ਟੈਸਟ ਵਰਜ਼ਨ) ਅਜ਼ਮਾਓ:"], "घर के हर काम के लिए": ["For every job at home", "ਘਰ ਦੇ ਹਰ ਕੰਮ ਲਈ"], "ऑटो": ["Auto", "ਆਟੋ"], "लाइट": ["Light", "ਲਾਈਟ"], "डार्क": ["Dark", "ਡਾਰਕ"], "🔒 गोपनीयता नीति": ["🔒 Privacy Policy", "🔒 ਪਰਦੇਦਾਰੀ ਨੀਤੀ"], "काम कैसा रहा?": ["How was the work?", "ਕੰਮ ਕਿਹੋ ਜਿਹਾ ਰਿਹਾ?"], "आपकी रेटिंग": ["Your rating", "ਤੁਹਾਡੀ ਰੇਟਿੰਗ"], "धन्यवाद!": ["Thank you!", "ਧੰਨਵਾਦ!"], "⭐ रेटिंग दें": ["⭐ Give rating", "⭐ ਰੇਟਿੰਗ ਦਿਓ"], "✔ जाँचा हुआ": ["✔ Verified", "✔ ਜਾਂਚਿਆ ਹੋਇਆ"], "सपोर्ट का नंबर जल्द यहाँ जुड़ेगा।": ["The support number will be added here soon.", "ਸਪੋਰਟ ਦਾ ਨੰਬਰ ਜਲਦੀ ਇੱਥੇ ਜੁੜੇਗਾ।"], "WhatsApp पर लिखें": ["Message on WhatsApp", "WhatsApp 'ਤੇ ਲਿਖੋ"],
     "यह टेस्ट वर्ज़न है। नियम और रेट अंतिम नहीं हैं, और असली पता या ID यहाँ न डालें।": ["This is a test version. Rules and rates are not final, and do not enter a real address or ID here.", "ਇਹ ਟੈਸਟ ਵਰਜਨ ਹੈ। ਨਿਯਮ ਅਤੇ ਰੇਟ ਅੰਤਿਮ ਨਹੀਂ ਹਨ, ਅਤੇ ਅਸਲੀ ਪਤਾ ਜਾਂ ID ਇੱਥੇ ਨਾ ਪਾਓ।"],
     "बुकिंग कैसे करें?": ["How to book?", "ਬੁਕਿੰਗ ਕਿਵੇਂ ਕਰੀਏ?"],
     "होम पर काम चुनें, कितना काम है और पता लिखें, फिर बुकिंग करें। कारीगर आपका काम लेगा और विज़िट पर आएगा।": ["Pick a service on Home, enter how much work and the address, then book. A craftsman will take the job and visit.", "ਹੋਮ 'ਤੇ ਕੰਮ ਚੁਣੋ, ਕਿੰਨਾ ਕੰਮ ਹੈ ਅਤੇ ਪਤਾ ਲਿਖੋ, ਫਿਰ ਬੁਕਿੰਗ ਕਰੋ। ਕਾਰੀਗਰ ਤੁਹਾਡਾ ਕੰਮ ਲਵੇਗਾ ਅਤੇ ਵਿਜ਼ਿਟ 'ਤੇ ਆਵੇਗਾ।"],
@@ -675,7 +687,7 @@
   }
   var ADMIN_PIN = "2468"; /* एडमिन का PIN — बदलने के लिए यहाँ नया PIN लिखें */
   var SUPPORT_PHONE = ""; /* यहाँ सपोर्ट का 10 अंक का नंबर लिखें, जैसे "9876543210" */
-  var APP_VERSION = "3.3 टेस्ट";
+  var APP_VERSION = "3.9 टेस्ट";
   var SKILLS = [["plumbing","प्लंबर"],["tile","टाइल फिटिंग"],["paint","पेंटर"],["brick","ईंट की चिनाई"],["carpenter","बढ़ई"],["pop","पीओपी वर्क"],["glass","काँच फिटिंग"],["electrician","इलेक्ट्रीशियन"],["labour","मज़दूर"]];
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -722,7 +734,7 @@
   }
   async function refresh() {
     try {
-      S.bookings = await api("?select=*&order=created_at.desc&limit=100", { headers: H });
+      S.bookings = await api("?select=*&order=created_at.desc&limit=" + (S.admin ? 1000 : 100), { headers: H });
       S.loaded = true; S.error = "";
     } catch (e) { S.error = "डेटा नहीं आ पाया: " + e.message; }
     try {
@@ -847,7 +859,7 @@
       drawerItem("help", "मदद और सवाल", "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7 M12 17h.01") +
       '<div class="sp"></div>' + '<div style="padding:8px 4px"><div class="muted" style="font-weight:600;margin-bottom:6px">भाषा</div><div class="pillrow">' + LANGS.map(function (l) { return '<button data-a="lang" data-v="' + l[0] + '" aria-pressed="' + (S.lang === l[0]) + '">' + l[1] + "</button>"; }).join("") + "</div>" + themeRow() + "</div>" +
       drawerItem("logout", "लॉग आउट", "M9 21H5V3h4 M16 17l5-5-5-5 M21 12H9", "danger") +
-      '<div class="muted" style="text-align:center;padding-top:8px">GharMistri · ' + esc(APP_VERSION) + "</div></div>";
+      '<div class="muted" style="text-align:center;padding-top:8px">Gharmistry · ' + esc(APP_VERSION) + "</div></div>";
   }
   function navBtn(id, label, path) {
     var on = (id === "home" ? !S.view : S.view === id);
@@ -878,7 +890,7 @@
       '<button data-a="reload">ऐप अपडेट जाँचें <span>रीफ़्रेश ›</span></button>' +
       (S.wipe ? '<button class="danger" data-a="wipe2">हाँ, इस फ़ोन का डेटा हटाएं <span>पक्का?</span></button>' : '<button data-a="wipe">इस फ़ोन का सेव डेटा हटाएं <span>›</span></button>') +
       '<button class="danger" data-a="logout">लॉग आउट</button></div>';
-    h += '<p class="muted" style="text-align:center">GharMistri · वर्ज़न ' + esc(APP_VERSION) + "<br>चंडीगढ़ · मोहाली · पंचकूला</p>";
+    h += '<p class="muted" style="text-align:center">Gharmistry · वर्ज़न ' + esc(APP_VERSION) + "<br>चंडीगढ़ · मोहाली · पंचकूला</p>";
     return h;
   }
   function helpView() {
@@ -987,7 +999,7 @@
     if (!b) return subHead("बुकिंग", "bookings") + '<div class="card muted">बुकिंग नहीं मिली।</div>';
     var w = b.worker_name ? "<div><b>" + esc(b.worker_name) + "</b>" + wBadge(b.worker_phone) + '</div><div class="muted">' + esc(b.worker_phone || "") + "</div>" : '<div class="muted">कारीगर की तलाश जारी है…</div>';
     var call = b.worker_phone ? '<a class="btn dark" href="tel:' + esc(b.worker_phone) + '">📞 टीम को कॉल करें</a>' : '<button class="btn ghost" disabled>📞 टीम को कॉल करें</button>';
-    return subHead(b.status === "cancelled" ? "बुकिंग रद्द" : "बुकिंग कन्फ़र्म ✔", "bookings") + '<div class="okbar">बुकिंग ID: #GM-' + esc(String(b.id).slice(-5).toUpperCase()) + "</div>" +
+    return subHead(b.status === "cancelled" ? "बुकिंग रद्द" : "बुकिंग कन्फ़र्म ✔", "bookings") + '<div class="okbar">बुकिंग ID: ' + esc(bref(b)) + "</div>" +
       (S.fresh === b.id ? confetti() : "") + '<div class="bigotp">स्टार्ट OTP<b>' + String(b.otp).split("").map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + '</b><div class="muted">कारीगर के पहुँचने पर ही यह OTP बताएं</div></div>' +
       '<div class="card"><h2>असाइन की गई टीम</h2>' + w + "</div>" + rateBox(b) +
       '<div class="card"><h2>काम का विवरण</h2><div>' + esc(b.detail || "") + '</div><div class="muted">' + esc(b.address || "") + "</div></div>" +
@@ -1103,8 +1115,9 @@
     var stats = '<div class="stats"><div class="stat"><b>' + dn.length + "</b><span>पूरे काम</span></div>" +
       '<div class="stat"><b>' + (mine.length - dn.length) + "</b><span>चालू काम</span></div>" +
       '<div class="stat"><b>' + inr(tot) + "</b><span>कुल कैश मिला</span></div></div>";
+    var wi = wInfo(S.me.phone), rtl = wi.n ? '<div class="card" style="text-align:center"><span class="rt" style="font-size:1rem">★ ' + (Math.round(wi.avg * 10) / 10) + " (" + wi.n + ')</span> <span class="muted">आपकी रेटिंग</span></div>' : "";
     var duty = '<div class="card duty"><div><b>' + (S.off ? "आप ऑफ़लाइन हैं" : "आप ऑनलाइन हैं") + '</b><div class="muted">' + (S.off ? "नए काम नहीं दिखेंगे" : "नए काम की सूचना दिखेगी") + '</div></div><button class="' + (S.off ? "" : "on") + '" data-a="duty">' + (S.off ? "ड्यूटी शुरू करें" : "ऑन ड्यूटी ✔") + "</button></div>";
-    return duty + stats + "<h2>नए अनुरोध</h2>" + o + "<h2>मेरे काम</h2>" + m;
+    return duty + stats + rtl + "<h2>नए अनुरोध</h2>" + o + "<h2>मेरे काम</h2>" + m;
   }
   function workCard(b) {
     var x = "", id = esc(b.id);
@@ -1118,6 +1131,10 @@
 
   /* ---- एडमिन ---- */
   var SQL_ADMIN = 'grant update on public.workers to anon;\ndrop policy if exists "anon update workers" on workers;\ncreate policy "anon update workers" on workers for update to anon using (true) with check (true);';
+  function bref(b) {
+    var d = new Date(b.created_at), n = Number(b.id), id = isNaN(n) ? String(b.id).slice(-5).toUpperCase() : ("00000" + n.toString(36).toUpperCase()).slice(-5);
+    return "GM" + String(d.getFullYear()).slice(2) + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + id;
+  }
   function fdate(x) { try { return new Date(x).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }
   function telA(p) { return p ? '<a href="tel:+91' + esc(p) + '">' + esc(p) + "</a>" : ""; }
   function aStat(n, l) { return '<div class="stat"><b>' + n + "</b><span>" + l + "</span></div>"; }
@@ -1128,8 +1145,8 @@
   function adminView() {
     var t = S.atab || "dash";
     var top = '<div class="row"><h2 style="margin:0">🛡️ एडमिन पैनल</h2><button class="btn ghost sm" data-a="adminout">🔒 लॉक करें</button></div>';
-    var seg = '<div class="segn" role="tablist">' + [["dash", "📊 डैशबोर्ड"], ["bk", "📋 बुकिंग"], ["wk", "🧑\u200d🔧 कारीगर"]].map(function (x) { return '<button data-a="atab" data-v="' + x[0] + '" aria-pressed="' + (t === x[0]) + '">' + x[1] + "</button>"; }).join("") + "</div>";
-    return top + seg + (t === "bk" ? adminBookings() : t === "wk" ? adminWorkers() : adminDash());
+    var seg = '<div class="segn s4" role="tablist">' + [["dash", "📊 डैशबोर्ड"], ["bk", "📋 बुकिंग"], ["wk", "🧑\u200d🔧 कारीगर"], ["rv", "⭐ रिव्यू"]].map(function (x) { return '<button data-a="atab" data-v="' + x[0] + '" aria-pressed="' + (t === x[0]) + '">' + x[1] + "</button>"; }).join("") + "</div>";
+    return top + seg + (t === "bk" ? adminBookings() : t === "wk" ? adminWorkers() : t === "rv" ? adminReviews() : adminDash());
   }
   function adminDash() {
     var B = S.bookings, W = S.aworkers || [];
@@ -1142,7 +1159,39 @@
       '<div class="stats">' + aStat(td, "आज की बुकिंग") + aStat(n(["cancelled"]), "रद्द") + aStat(inr(cash), "कुल कैश (पूरे काम)") + "</div>" +
       "<h2>कारीगर</h2>" + '<div class="stats">' + aStat(pend, "जाँच बाकी") + aStat(ver, "जाँचे हुए") + aStat(W.length, "कुल कारीगर") + "</div>" +
       (n(["requested"]) ? go("नई बुकिंग देखें (" + n(["requested"]) + ") ›", "aopen", "bk", "new") : "") + (pend ? go("नए कारीगर जाँचें (" + pend + ") ›", "aopen", "wk") : "") +
-      '<div class="muted">डेटा आख़िरी 100 बुकिंग का है।</div>';
+      "<h2>स्टेटस के हिसाब से</h2>" + '<div class="stats">' + aStat(n(["requested"]), "नई") + aStat(n(["accepted"]), "कारीगर तय") + aStat(n(["quoted"]), "कोटेशन आया") + "</div>" +
+      '<div class="stats">' + aStat(n(["approved"]), "मंज़ूर") + aStat(n(["done"]), "पूरी") + aStat(n(["cancelled"]), "रद्द") + "</div>" + aCharts() +
+      '<div class="muted">डेटा आख़िरी 1000 बुकिंग का है।</div>';
+  }
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function kfmt(v) { return v >= 100000 ? (v / 100000).toFixed(1) + "L" : v >= 1000 ? (v / 1000).toFixed(1) + "k" : String(v); }
+  function aBarSvg(vals, labs, fmt, every) {
+    var W = 320, H = 140, pt = 16, pb = 22, n = vals.length, mx = Math.max(1, Math.max.apply(null, vals)), bw = (W - 16) / n, o = "";
+    for (var i = 0; i < n; i++) {
+      var h = vals[i] / mx * (H - pt - pb), x = 8 + i * bw + bw * 0.15, w = bw * 0.7, y = H - pb - h;
+      o += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + Math.max(h, vals[i] ? 2 : 0).toFixed(1) + '" rx="3" fill="#ff7a2f"/>';
+      if (vals[i]) o += '<text class="v" x="' + (x + w / 2).toFixed(1) + '" y="' + (y - 3).toFixed(1) + '" text-anchor="middle">' + (fmt ? fmt(vals[i]) : vals[i]) + "</text>";
+      if (i % (every || 1) === 0) o += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle">' + labs[i] + "</text>";
+    }
+    return '<div class="chart"><svg viewBox="0 0 ' + W + " " + H + '" width="100%" role="img">' + '<line x1="8" y1="' + (H - pb) + '" x2="' + (W - 8) + '" y2="' + (H - pb) + '" stroke="currentColor" opacity=".2"/>' + o + "</svg></div>";
+  }
+  function aCharts() {
+    var B = S.bookings, now = new Date(), i, k;
+    var dv = [], dl = [];
+    for (i = 13; i >= 0; i--) { var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i); dv.push(B.filter(function (b) { return new Date(b.created_at).toDateString() === d.toDateString(); }).length); dl.push(d.getDate() + "/" + (d.getMonth() + 1)); }
+    var mv = [], ml = [], rv = [];
+    for (i = 5; i >= 0; i--) {
+      var m = new Date(now.getFullYear(), now.getMonth() - i, 1), inM = B.filter(function (b) { var c = new Date(b.created_at); return c.getFullYear() === m.getFullYear() && c.getMonth() === m.getMonth(); });
+      mv.push(inM.length); ml.push(MON[m.getMonth()]); rv.push(inM.filter(function (b) { return b.status === "done"; }).reduce(function (a, b) { return a + (Number(b.quote) || 0); }, 0));
+    }
+    var cnt = {}; B.forEach(function (b) { cnt[b.service] = (cnt[b.service] || 0) + 1; });
+    var top = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 5), mx = top.length ? cnt[top[0]] : 1;
+    var hb = top.length ? top.map(function (k2) { return '<div class="hbar"><span class="nm">' + esc(svc(k2).en) + '</span><span class="tr"><i style="width:' + Math.round(cnt[k2] / mx * 100) + '%"></i></span><b>' + cnt[k2] + "</b></div>"; }).join("") : '<div class="muted">अभी डेटा नहीं।</div>';
+    var rtot = rv.reduce(function (a, b) { return a + b; }, 0);
+    return '<div class="card"><h2 style="margin-top:0">पिछले 14 दिन की बुकिंग</h2>' + aBarSvg(dv, dl, null, 2) + "</div>" +
+      '<div class="card"><h2 style="margin-top:0">पिछले 6 महीने की बुकिंग</h2>' + aBarSvg(mv, ml) + "</div>" +
+      '<div class="card"><h2 style="margin-top:0">सबसे ज़्यादा बुक हुई सेवाएँ</h2>' + hb + "</div>" +
+      '<div class="card"><h2 style="margin-top:0">महीने की कमाई (पूरे काम)</h2>' + (rtot ? aBarSvg(rv, ml, kfmt) : '<div class="muted">पूरे हुए काम का कैश यहाँ दिखेगा।</div>') + "</div>";
   }
   function aBkCard(b) {
     var live = ["requested", "accepted"].indexOf(b.status) >= 0, open = ["done", "cancelled"].indexOf(b.status) < 0;
@@ -1151,14 +1200,34 @@
     var asg = live ? (ver.length ? '<div class="row" style="gap:8px;flex-wrap:nowrap"><select id="as-' + esc(b.id) + '" style="flex:1;min-width:0">' + opts + '</select><button class="btn sm" data-a="aassign" data-id="' + esc(b.id) + '">' + (b.worker_phone ? "बदलें" : "असाइन करें") + "</button></div>" : '<div class="muted">असाइन करने के लिए पहले कोई कारीगर "जाँचा हुआ" करें।</div>') : "";
     var wk = b.worker_name ? '<div class="muted">🔧 ' + esc(b.worker_name) + wBadge(b.worker_phone) + " · " + telA(b.worker_phone) + "</div>" : '<div class="muted">कारीगर: अभी तय नहीं</div>';
     var cu = '<div class="muted">👤 ' + esc(b.cust_name || "-") + " · " + telA(b.cust_phone) + "</div>";
-    var meta = '<div class="muted">#GM-' + esc(String(b.id).slice(-5).toUpperCase()) + " · " + esc(fdate(b.created_at)) + " · OTP " + esc(b.otp || "-") + (b.quote ? " · " + inr(b.quote) : "") + (Number(b.rating) > 0 ? " · " + stars(Number(b.rating)) : "") + "</div>";
+    var meta = '<div class="muted">' + esc(bref(b)) + " · " + esc(fdate(b.created_at)) + " · OTP " + esc(b.otp || "-") + (b.quote ? " · " + inr(b.quote) : "") + (Number(b.rating) > 0 ? " · " + stars(Number(b.rating)) : "") + "</div>";
     return '<div class="card">' + head(b) + cu + wk + meta + asg + (open ? '<button class="btn ghost sm" data-a="acancel" data-id="' + esc(b.id) + '">❌ बुकिंग रद्द करें</button>' : "") + "</div>";
   }
   function adminBookings() {
     var fil = S.afil || "all", G = { new: ["requested"], act: ["accepted", "quoted", "approved"], done: ["done"], can: ["cancelled"] };
     var pills = '<div class="pillrow">' + [["all", "सभी"], ["new", "नई"], ["act", "चालू"], ["done", "पूरी"], ["can", "रद्द"]].map(function (x) { return '<button data-a="afil" data-v="' + x[0] + '" aria-pressed="' + (fil === x[0]) + '">' + x[1] + "</button>"; }).join("") + "</div>";
-    var list = S.bookings.filter(function (b) { return !G[fil] || G[fil].indexOf(b.status) >= 0; });
-    return pills + (list.length ? list.map(aBkCard).join("") : '<div class="card muted">इस फ़िल्टर में कोई बुकिंग नहीं।</div>');
+    var svo = '<option value="">सभी सेवाएँ</option>' + SERVICES.map(function (x) { return '<option value="' + esc(x.id) + '"' + (S.asv === x.id ? " selected" : "") + ">" + esc(x.en) + "</option>"; }).join("");
+    var form = '<div class="card"><div class="fgrid"><label class="full">खोजें<input id="aq" value="' + esc(S.aq) + '" placeholder="रेफ़रेंस, नाम, फ़ोन या पता"></label><label class="full">सेवा<select id="asv">' + svo + '</select></label><label>तारीख़ से<input id="afr" type="date" value="' + esc(S.afr) + '"></label><label>तारीख़ तक<input id="ato" type="date" value="' + esc(S.ato) + '"></label></div><div class="row" style="gap:8px;margin-top:8px;justify-content:flex-start"><button class="btn sm" data-a="afind">लागू करें</button><button class="btn ghost sm" data-a="aclear">साफ़ करें</button></div></div>';
+    var q = S.aq.trim().toLowerCase(), fr = S.afr ? new Date(S.afr + "T00:00:00") : null, to = S.ato ? new Date(S.ato + "T23:59:59") : null;
+    var list = S.bookings.filter(function (b) {
+      if (G[fil] && G[fil].indexOf(b.status) < 0) return false;
+      if (S.asv && b.service !== S.asv) return false;
+      var c = new Date(b.created_at); if ((fr && c < fr) || (to && c > to)) return false;
+      if (q) { var hay = [bref(b), b.cust_name, b.cust_phone, b.worker_name, b.worker_phone, b.address, b.detail, svc(b.service).en, svc(b.service).hi].join(" ").toLowerCase(); if (hay.indexOf(q) < 0) return false; }
+      return true;
+    });
+    var PS = 10, pages = Math.max(1, Math.ceil(list.length / PS)), pg = Math.min(S.apg || 0, pages - 1), part = list.slice(pg * PS, pg * PS + PS);
+    var nav = list.length > PS ? '<div class="row" style="margin-top:8px"><button class="btn ghost sm" data-a="apage" data-v="-1"' + (pg === 0 ? " disabled" : "") + '>‹ पिछला</button><span class="muted">पेज ' + (pg + 1) + " / " + pages + '</span><button class="btn ghost sm" data-a="apage" data-v="1"' + (pg >= pages - 1 ? " disabled" : "") + ">अगला ›</button></div>" : "";
+    return pills + form + '<div class="muted" style="margin:6px 2px">कुल ' + list.length + "</div>" + (part.length ? part.map(aBkCard).join("") : '<div class="card muted">कोई बुकिंग नहीं मिली।</div>') + nav;
+  }
+  function adminReviews() {
+    var R = S.bookings.filter(function (b) { return Number(b.rating) > 0; }), f = S.arv || "all";
+    var avg = R.length ? R.reduce(function (a, b) { return a + Number(b.rating); }, 0) / R.length : 0;
+    var pills = '<div class="pillrow">' + ["all", "5", "4", "3", "2", "1"].map(function (x) { return '<button data-a="arv" data-v="' + x + '" aria-pressed="' + (f === x) + '">' + (x === "all" ? "सभी रेटिंग" : x + " ★") + "</button>"; }).join("") + "</div>";
+    var list = R.filter(function (b) { return f === "all" || String(b.rating) === f; });
+    var head2 = '<div class="stats">' + aStat(R.length, "कुल रिव्यू") + aStat(R.length ? (Math.round(avg * 10) / 10) + " ★" : "-", "औसत रेटिंग") + aStat(S.bookings.filter(function (b) { return b.status === "done"; }).length, "पूरी") + "</div>";
+    var cards = list.length ? list.map(function (b) { return '<div class="card"><div class="row"><b>' + stars(Number(b.rating)) + '</b><span class="muted">' + esc(bref(b)) + '</span></div><div class="muted">' + esc(svc(b.service).en) + " · 👤 " + esc(b.cust_name || "-") + (b.worker_name ? " · 🔧 " + esc(b.worker_name) : "") + " · " + esc(fdate(b.created_at)) + "</div></div>"; }).join("") : '<div class="card muted">अभी कोई रिव्यू नहीं।</div>';
+    return head2 + pills + cards;
   }
   function aWkCard(w) {
     var st = wState(w), p = esc(w.phone);
@@ -1170,10 +1239,13 @@
   function adminWorkers() {
     var W = S.aworkers || [];
     if (!S.workersOk) return '<div class="card muted">कारीगरों की सूची नहीं आ पाई। इंटरनेट देखें।</div>';
-    var grp = function (st) { return W.filter(function (w) { return wState(w) === st; }); };
+    var wq = S.wq.trim().toLowerCase(), WF = W.filter(function (w) { return (!S.wsk || w.skill === S.wsk) && (!wq || [w.name, w.phone, w.area].join(" ").toLowerCase().indexOf(wq) >= 0); });
+    var wso = '<option value="">सभी हुनर</option>' + SERVICES.map(function (x) { return '<option value="' + esc(x.id) + '"' + (S.wsk === x.id ? " selected" : "") + ">" + esc(x.en) + "</option>"; }).join("");
+    var wform = '<div class="card"><div class="fgrid"><label class="full">कारीगर खोजें<input id="wq" value="' + esc(S.wq) + '" placeholder="नाम या फ़ोन"></label><label class="full">सेवा<select id="wsk">' + wso + '</select></label></div><div class="row" style="gap:8px;margin-top:8px;justify-content:flex-start"><button class="btn sm" data-a="wfind">लागू करें</button><button class="btn ghost sm" data-a="wclear">साफ़ करें</button></div></div>';
+    var grp = function (st) { return WF.filter(function (w) { return wState(w) === st; }); };
     var sec = function (title, arr) { return arr.length ? "<h2>" + title + " (" + arr.length + ")</h2>" + arr.map(aWkCard).join("") : ""; };
     var sql = S.showsql ? '<div class="card"><h2>Supabase में ये SQL चलाएं</h2><p class="muted">SQL Editor खोलकर नीचे की लाइन paste करें और Run दबाएं। ध्यान दें: इससे हर कोई कारीगर का स्टेटस बदल सकता है, इसलिए असली लॉन्च से पहले इसे हटाना होगा।</p><pre style="white-space:pre-wrap;word-break:break-all;font-size:.78rem">' + esc(SQL_ADMIN) + "</pre>" + (S.aerr ? '<p style="color:#c0392b;font-weight:600;word-break:break-word">' + esc(S.aerr) + "</p>" : "") + "</div>" : "";
-    return (W.length ? "" : '<div class="card muted">अभी कोई कारीगर आवेदन नहीं।</div>') + sql + sec("जाँच बाकी", grp("p")) + sec("जाँचे हुए", grp("v")) + sec("बंद", grp("x"));
+    return (W.length ? wform : '<div class="card muted">अभी कोई कारीगर आवेदन नहीं।</div>') + sql + sec("जाँच बाकी", grp("p")) + sec("जाँचे हुए", grp("v")) + sec("बंद", grp("x"));
   }
 
   /* ---- क्लिक ---- */
@@ -1239,8 +1311,8 @@
     },
     reload: function () { location.reload(); return false; },
     share: async function () {
-      var url = "https://gharmistri-app.github.io/gharmistri/", txt = trs("घर के काम के लिए भरोसेमंद कारीगर, बस एक टैप में। GharMistri ऐप (टेस्ट वर्ज़न) आज़माएं:", S.lang);
-      try { if (navigator.share) { await navigator.share({ title: "GharMistri", text: txt, url: url }); return false; } } catch (e) { if (e && e.name === "AbortError") return false; }
+      var url = "https://gharmistri-app.github.io/gharmistri/", txt = trs("घर के काम के लिए भरोसेमंद कारीगर, बस एक टैप में। Gharmistry ऐप (टेस्ट वर्ज़न) आज़माएं:", S.lang);
+      try { if (navigator.share) { await navigator.share({ title: "Gharmistry", text: txt, url: url }); return false; } } catch (e) { if (e && e.name === "AbortError") return false; }
       window.open("https://wa.me/?text=" + encodeURIComponent(txt + " " + url), "_blank", "noopener");
       return false;
     },
@@ -1297,7 +1369,13 @@
     adminout: function () { S.admin = false; try { sessionStorage.removeItem("gm_admin"); } catch (x) {} S.view = ""; window.scrollTo(0, 0); },
     atab: function (el) { S.atab = el.dataset.v; window.scrollTo(0, 0); },
     aopen: function (el) { S.atab = el.dataset.v; if (el.dataset.f) S.afil = el.dataset.f; window.scrollTo(0, 0); },
-    afil: function (el) { S.afil = el.dataset.v; },
+    afil: function (el) { S.afil = el.dataset.v; S.apg = 0; },
+    afind: function () { var g = function (i) { var e = document.getElementById(i); return e ? e.value : ""; }; S.aq = g("aq"); S.asv = g("asv"); S.afr = g("afr"); S.ato = g("ato"); S.apg = 0; },
+    aclear: function () { S.aq = ""; S.asv = ""; S.afr = ""; S.ato = ""; S.apg = 0; },
+    apage: function (el) { S.apg = Math.max(0, (S.apg || 0) + Number(el.dataset.v)); window.scrollTo(0, 0); },
+    arv: function (el) { S.arv = el.dataset.v; },
+    wfind: function () { var g = function (i) { var e = document.getElementById(i); return e ? e.value : ""; }; S.wq = g("wq"); S.wsk = g("wsk"); },
+    wclear: function () { S.wq = ""; S.wsk = ""; },
     aassign: async function (el) {
       var id = el.dataset.id, sel = document.getElementById("as-" + id), w = (S.aworkers || []).filter(function (x) { return sel && x.phone === sel.value; })[0];
       if (!w) { S.error = "कारीगर चुनें।"; render(); return false; }
@@ -1377,7 +1455,7 @@
     document.addEventListener("click", function (e) { try { if (e.target.closest && e.target.closest("[data-a]") && navigator.vibrate) navigator.vibrate(8); } catch (x) {} }, true);
   })();
   document.documentElement.lang = S.lang;
-  (function () { var n = { hi: ["घर ", "मिस्त्री"], en: ["Ghar ", "Mistri"], pa: ["ਘਰ ", "ਮਿਸਤਰੀ"] }[S.lang] || ["घर ", "मिस्त्री"]; document.querySelector("h1").innerHTML = n[0] + "<span>" + n[1] + "</span>"; })();
+  (function () { var n = { hi: ["घर ", "मिस्त्री"], en: ["Ghar", "mistry"], pa: ["ਘਰ ", "ਮਿਸਤਰੀ"] }[S.lang] || ["घर ", "मिस्त्री"]; document.querySelector("h1").innerHTML = n[0] + "<span>" + n[1] + "</span>"; })();
   render();
   if (S.me && API) refresh();
   setInterval(function () { if (S.me && API) refresh(); }, 6000);
